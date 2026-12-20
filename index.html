@@ -293,6 +293,11 @@ details.how ul{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:colu
 .tdots i.on{background:var(--ink)}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap}
 .btnrow .btn{width:auto;flex:1 1 140px}
+.rstars{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.rstar{background:transparent;border:0;font-size:34px;line-height:1;cursor:pointer;color:var(--line);padding:4px;transition:transform .12s,color .12s}
+.rstar.on,.rstar:hover{color:var(--gold)}
+.rstar:active{transform:scale(1.12)}
+.rate-note{width:100%;min-height:84px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:15px/1.4 var(--font-body);resize:vertical}
 </style>
 
 <div class="bg" id="bg" aria-hidden="true"></div>
@@ -511,6 +516,14 @@ details.how ul{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:colu
       <div class="eyebrow" style="margin-bottom:8px">Most missed questions</div>
       <div id="adm-miss"></div>
     </div>
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom:8px">Student ratings &amp; opinions</div>
+      <div class="tbl" id="adm-rated"></div>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom:8px">Played without rating</div>
+      <div id="adm-unrated"></div>
+    </div>
     <div class="card" id="adm-danger" hidden>
       <div class="eyebrow" style="margin-bottom:8px">Reset</div>
       <p style="margin-bottom:12px">Removes every player and score. This cannot be undone.</p>
@@ -534,6 +547,26 @@ details.how ul{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:colu
     <p id="tour-p"></p>
     <div class="tdots" id="tour-dots"></div>
     <div class="btnrow"><button class="btn ghost sm" id="tour-skip" type="button">Skip</button><button class="btn ghost sm" id="tour-back" type="button">Back</button><button class="btn sm" id="tour-next" type="button">Next</button></div>
+  </div>
+</div>
+
+<div class="tour" id="rate-modal" hidden role="dialog" aria-modal="true" aria-labelledby="rate-h">
+  <div class="tcard" id="rate-card" dir="ltr">
+    <h2 id="rate-h">Rate Class Quest</h2>
+    <p id="rate-p">How was this quiz? Leave a quick rating and note for your teacher.</p>
+    <div class="rstars" id="rate-stars" role="radiogroup" aria-label="Rating">
+      <button type="button" class="rstar" data-r="1" aria-label="1 star">★</button>
+      <button type="button" class="rstar" data-r="2" aria-label="2 stars">★</button>
+      <button type="button" class="rstar" data-r="3" aria-label="3 stars">★</button>
+      <button type="button" class="rstar" data-r="4" aria-label="4 stars">★</button>
+      <button type="button" class="rstar" data-r="5" aria-label="5 stars">★</button>
+    </div>
+    <textarea class="rate-note" id="rate-note" maxlength="240" placeholder="Write your opinion (optional)..."></textarea>
+    <div class="err" id="rate-err" hidden role="alert"></div>
+    <div class="btnrow">
+      <button class="btn ghost sm" id="rate-skip" type="button">Skip</button>
+      <button class="btn sm" id="rate-send" type="button">Share &amp; Send</button>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
@@ -1692,7 +1725,7 @@ function fetchSheet(){
   if(document.hidden&&SHEET_STATE==='ok')return;
   var e1='';
   sheetJsonp().catch(function(e){e1=e.message;return sheetCsv()}).then(function(t){
-    SHEET_CODES=String(t).match(/AQ[01RH]\.[A-Za-z0-9_-]+\.[A-Za-z0-9]+/g)||[];
+    SHEET_CODES=String(t).match(/AQ(?:[01RH]\.[A-Za-z0-9_-]+\.[A-Za-z0-9]+|RATE\.[A-Za-z0-9_-]+\.[A-Za-z0-9]+)/g)||[];
     SHEET_STATE='ok';buildCodeRows();renderAll();
   }).catch(function(e){
     SHEET_ERR=(e1?e1+'; ':'')+String(e&&e.message||e);
@@ -1807,7 +1840,7 @@ function computeRows(scope){
   }
   function sj(g,gg){var k=subjectOf(gg);return g.subjs[k]||(g.subjs[k]={p:0,f:0})}
   allCodes().forEach(function(c){
-    if(c.indexOf('AQR.')===0||c.indexOf('AQH.')===0)return;
+    if(c.indexOf('AQR.')===0||c.indexOf('AQH.')===0||c.indexOf('AQRATE.')===0)return;
     if(c.indexOf('AQ0.')===0){
       var j=parseJoin(c),jg=j&&(j.g||'atom');
       if(!j||!covers(scope,jg)||j.t<=resetAtFor(jg)||j.t<=hideAtFor(j.n,jg)||(scope==='*week'&&j.t<weekStart()))return;
@@ -1844,10 +1877,10 @@ function renderScopePods(){
 }
 function rebuildBoard(){board=(BL==='atom'?liveBoard:[]).concat(codeRows).concat(DEMO?demoRows():[])}
 function addCodesFromText(text){
-  var found=String(text).match(/AQ[01RH]\.[A-Za-z0-9_-]+\.[A-Za-z0-9]+/g)||[];
+  var found=String(text).match(/AQ(?:[01RH]\.[A-Za-z0-9_-]+\.[A-Za-z0-9]+|RATE\.[A-Za-z0-9_-]+\.[A-Za-z0-9]+)/g)||[];
   var added=0,bad=0,dup=0;
   found.forEach(function(c){
-    var okc=c.indexOf('AQ0.')===0?parseJoin(c):c.indexOf('AQR.')===0?parseReset(c):c.indexOf('AQH.')===0?parseHide(c):parseCode(c);
+    var okc=c.indexOf('AQRATE.')===0?parseRate(c):c.indexOf('AQ0.')===0?parseJoin(c):c.indexOf('AQR.')===0?parseReset(c):c.indexOf('AQH.')===0?parseHide(c):parseCode(c);
     if(!okc){bad++;return}
     if(CODES.indexOf(c)>=0){dup++;return}
     CODES.push(c);added++;
@@ -1921,10 +1954,39 @@ function statusOf(r){
   if((r.finished||0)>0)return ['Finished','fin'];
   return ['Joined',''];
 }
+function parseRate(code){
+  try{
+    var parts=String(code||'').split('.');
+    if(parts.length!==3||parts[0]!=='AQRATE'||chk(parts[1])!==parts[2])return null;
+    var p=JSON.parse(unb64(parts[1]));
+    if(!p||typeof p.n!=='string'||!p.n.trim()||!(p.r>=1&&p.r<=5)||typeof p.t!=='number')return null;
+    return p;
+  }catch(e){return null}
+}
 function renderAdmin(){
   renderPodium($('adm-pod'),true);
+  var rateMap={};
+  allCodes().forEach(function(c){
+    if(c.indexOf('AQRATE.')!==0)return;
+    var p=parseRate(c);
+    if(!p)return;
+    var k=p.n.trim().toLowerCase();
+    if(!rateMap[k]||p.t>rateMap[k].t)rateMap[k]=p;
+  });
+  var ratedList=Object.keys(rateMap).map(function(k){return rateMap[k]}).sort(function(a,b){return (b.t||0)-(a.t||0)});
+  $('adm-rated').innerHTML=ratedList.length
+    ? '<table><thead><tr><th>Name</th><th>Rating</th><th>Opinion</th><th>Lesson</th><th>When</th></tr></thead><tbody>'+
+      ratedList.map(function(p){
+        var ln=p.g?lessonByKey(p.g).name:'—';
+        return '<tr><td>'+esc(p.n)+'</td><td>'+p.r+'/5 ★</td><td dir="auto" style="white-space:normal;min-width:160px">'+esc(p.m||'—')+'</td><td dir="auto">'+esc(ln)+'</td><td>'+ago(p.t)+'</td></tr>';
+      }).join('')+'</tbody></table>'
+    : '<p class="best">No ratings yet.</p>';
   var rows=board.slice();
   var fin=rows.filter(function(r){return (r.finished||0)>0&&r.bestCorrect!=null}).sort(cmpRows);
+  var unratedList=fin.filter(function(r){return !rateMap[String(r.name||'').trim().toLowerCase()]});
+  $('adm-unrated').innerHTML=unratedList.length
+    ? '<p class="best">'+unratedList.map(function(r){return esc(r.name||'Player')}).join(', ')+'</p>'
+    : '<p class="best">Everyone who finished has rated.</p>';
   var rest=rows.filter(function(r){return !((r.finished||0)>0&&r.bestCorrect!=null)}).sort(function(a,b){return (b.lastAt||0)-(a.lastAt||0)});
   var all=fin.concat(rest);
   var runs=rows.reduce(function(a,r){return a+(r.finished||0)},0);
@@ -2398,6 +2460,7 @@ function finalScreen(){
   $('f-copyout').hidden=true;
   $('f-copyout').value=resultText(total,rk);
   show('s-final');
+  if(!S.practice){setTimeout(openRateModal,700)}
 }
 
 function copyResult(){
@@ -2638,6 +2701,59 @@ initDb();
 startSheet();
 if(lsGet(TOUR_KEY)!=='1')openTour();
 refreshRemote(true);
+
+/* ---------- Rating & opinion modal ---------- */
+var RATE_VAL=0;
+function paintRateStars(){
+  var bs=$('rate-stars').querySelectorAll('.rstar');
+  for(var i=0;i<bs.length;i++){
+    var v=+(bs[i].getAttribute('data-r')||0);
+    bs[i].classList.toggle('on',v<=RATE_VAL);
+  }
+}
+function openRateModal(){
+  if(!S||S.practice)return;
+  var AR=isArLesson();
+  RATE_VAL=0;
+  paintRateStars();
+  $('rate-note').value='';
+  $('rate-err').hidden=true;
+  var card=$('rate-card');
+  card.setAttribute('dir',AR?'rtl':'ltr');
+  $('rate-h').textContent=AR?'قيّم اللعبة':'Rate Class Quest';
+  $('rate-p').textContent=AR?'إيه رأيك في الدرس؟ اختار عدد النجوم واكتب رأيك لمعلمك.':'How was this lesson? Pick stars and share a quick note for your teacher.';
+  $('rate-note').placeholder=AR?'اكتب رأيك أو ملاحظتك (اختياري)...':'Write your opinion (optional)...';
+  $('rate-skip').textContent=AR?'تخطي':'Skip';
+  $('rate-send').textContent=AR?'مشاركة وإرسال':'Share & Send';
+  $('rate-modal').hidden=false;
+}
+function closeRateModal(){$('rate-modal').hidden=true}
+$('rate-stars').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-r]'):null;
+  if(!b)return;
+  RATE_VAL=+(b.getAttribute('data-r')||0);
+  $('rate-err').hidden=true;
+  paintRateStars();
+});
+$('rate-skip').addEventListener('click',closeRateModal);
+$('rate-send').addEventListener('click',function(){
+  var AR=isArLesson();
+  if(!(RATE_VAL>=1&&RATE_VAL<=5)){
+    $('rate-err').textContent=AR?'اختار عدد النجوم الأول.':'Please choose a star rating first.';
+    $('rate-err').hidden=false;
+    return;
+  }
+  var note=String($('rate-note').value||'').replace(/\s+/g,' ').trim().slice(0,240);
+  var payload={n:(S&&S.name)||cleanName($('pname').value)||'Player',r:RATE_VAL,m:note,g:CUR,t:Date.now()};
+  var b=b64(JSON.stringify(payload));
+  var code='AQRATE.'+b+'.'+chk(b);
+  sendToForm(code);
+  MY_CODES.push(code);
+  CODES.push(code);
+  saveCodes();
+  closeRateModal();
+  toast(AR?'شكراً! تم إرسال رأيك للمعلم.':'Thanks! Your opinion was sent to your teacher.');
+});
 setInterval(function(){refreshRemote(true)},300000);
 })();
 </script>
