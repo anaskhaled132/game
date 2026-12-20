@@ -293,11 +293,6 @@ details.how ul{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:colu
 .tdots i.on{background:var(--ink)}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap}
 .btnrow .btn{width:auto;flex:1 1 140px}
-
-.rate-stars{display:flex;gap:4px;justify-content:center;direction:ltr}
-.rate-stars button{background:none;border:0;padding:4px;min-width:48px;min-height:48px;cursor:pointer;color:var(--line);border-radius:10px}
-.rate-stars button.on{color:var(--gold)}
-.rate-stars button:focus-visible{outline:3px solid var(--accent,#E0452B);outline-offset:2px}
 </style>
 
 <div class="bg" id="bg" aria-hidden="true"></div>
@@ -350,7 +345,7 @@ details.how ul{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:colu
     <div class="topbar">
       <button class="btn ghost sm" id="btn-back-home" type="button">&larr; Lessons</button>
       <button class="btn ghost sm" id="btn-sound" type="button">Sound: on</button>
-      <button class="btn ghost sm" id="btn-admin" type="button" hidden>Admin view</button>
+      <button class="btn ghost sm" id="btn-admin" type="button" hidden>Teacher view</button>
     </div>
     <div class="card hero">
       <div>
@@ -438,27 +433,6 @@ details.how ul{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:colu
     <button class="btn" id="btn-lv-next" type="button"></button>
   </section>
 
-  <section id="s-rate" hidden>
-    <div class="card" style="display:flex;flex-direction:column;gap:12px">
-      <div class="eyebrow">One quick thing</div>
-      <h2 id="rate-title" style="font-size:24px;line-height:1.3;margin:0">How was this lesson game?</h2>
-      <div class="rate-stars" id="rate-stars" role="radiogroup" aria-label="Rate the game"></div>
-      <div>
-        <label class="fieldlab" for="rate-note">Your note (optional)</label>
-        <textarea class="copyout" id="rate-note" maxlength="200" placeholder="What did you like? What should we fix?"></textarea>
-      </div>
-      <button class="btn" id="btn-rate-send" type="button" disabled>Send my rating</button>
-      <div class="note" id="rate-msg" hidden role="status"></div>
-    </div>
-    <div class="card" id="share-card" style="display:flex;flex-direction:column;gap:12px">
-      <div class="eyebrow">Invite a friend</div>
-      <p style="margin:0">Send the game link to a friend so they can try it, and get <b>200 bonus points</b>. You can earn this once.</p>
-      <button class="btn" id="btn-rate-share" type="button">Send the link to a friend</button>
-      <div class="note" id="share-msg" hidden role="status"></div>
-    </div>
-    <button class="btn ghost" id="btn-rate-continue" type="button">Continue to my results</button>
-  </section>
-
   <section id="s-final" hidden>
     <div class="card rankcard">
       <div class="eyebrow" id="f-eyebrow">Quest complete</div>
@@ -477,7 +451,7 @@ details.how ul{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:colu
     </div>
     <div class="card" id="f-code-card" hidden>
       <div class="eyebrow" style="margin-bottom:6px">Your result code</div>
-      <p style="margin-bottom:10px">Your result was sent to the admin automatically. If it does not show up on the class podium, send this code to the admin.</p>
+      <p style="margin-bottom:10px">Your result was sent to your teacher automatically. If it does not show up on the class podium, send this code to your teacher.</p>
       <textarea class="copyout" id="f-code" readonly aria-label="Your result code"></textarea>
       <button class="btn" id="btn-code" type="button" style="margin-top:10px">Copy result code</button>
     </div>
@@ -504,7 +478,7 @@ details.how ul{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:colu
       <button class="btn ghost sm" id="btn-csv" type="button" hidden>Download CSV</button>
     </div>
     <div class="card">
-      <div class="eyebrow">Admin view</div>
+      <div class="eyebrow">Teacher view</div>
       <h2 class="adh">Class activity</h2>
       <p class="best" id="adm-sub"></p>
       <p class="best" id="adm-remote"></p>
@@ -537,10 +511,6 @@ details.how ul{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:colu
       <div class="eyebrow" style="margin-bottom:8px">Most missed questions</div>
       <div id="adm-miss"></div>
     </div>
-    <div class="card">
-      <div class="eyebrow" style="margin-bottom:8px">Player feedback</div>
-      <div id="adm-fb"></div>
-    </div>
     <div class="card" id="adm-danger" hidden>
       <div class="eyebrow" style="margin-bottom:8px">Reset</div>
       <p style="margin-bottom:12px">Removes every player and score. This cannot be undone.</p>
@@ -550,7 +520,7 @@ details.how ul{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:colu
 
   <footer class="foot">
     <p class="credit" id="credit">Made by Anas Khaled</p>
-    <div class="pinrow" id="pin-row" hidden><input class="field" id="pin-in" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Admin code" aria-label="Admin code"><button class="btn sm" id="pin-go" type="button">Open</button></div>
+    <div class="pinrow" id="pin-row" hidden><input class="field" id="pin-in" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Teacher code" aria-label="Teacher code"><button class="btn sm" id="pin-go" type="button">Open</button></div>
     <div class="err" id="pin-err" hidden role="alert"></div>
   </footer>
 
@@ -1003,4 +973,1671 @@ var Q_EN10=[
  mk(1,"What did Samira Moussa study?","Physics",["Geography", "Medicine", "Music"],"She studied physics."),
  mk(1,"What was Ahmed El-Mansy's job?","An officer in the Egyptian army",["A doctor", "A teacher", "A scientist"],"He was an officer in the Egyptian army."),
  mk(2,"Samira Moussa's wish was for cancer treatment to be ___.","as cheap as aspirin",["free for everyone", "only in Egypt", "as fast as a plane"],"She wished cancer treatment would be as cheap as aspirin."),
- mk(2,"My grandfather ___ born in Alexandria many years ago.","was",["is", "were", "be"],"
+ mk(2,"My grandfather ___ born in Alexandria many years ago.","was",["is", "were", "be"],"We say was born with a singular subject."),
+ mk(2,"Physics ___ my favorite subject.","is",["are", "am", "be"],"Physics is singular."),
+ mk(2,"___, Dr. Samira Moussa died in a car accident in 1952.","Sadly",["Sad", "Sadness", "Saddest"],"Sadly is the adverb."),
+ mk(2,"Ahmed El-Mansy ___ the terrorists and protected our country.","fought",["fighted", "foughten", "fights"],"The past simple of fight is fought."),
+ mk(3,"The noun of \"invent\" is made with -ion: ___.","invention",["inventment", "inventful", "invently"],"invent + -ion = invention."),
+ mk(3,"The noun of \"admire\" is ___.","admiration",["admireness", "admirement", "admiring"],"admire + -ation = admiration."),
+ mk(3,"The antonym of \"brave\" is ___.","coward",["courageous", "kind", "caring"],"A coward is not brave."),
+ mk(3,"The synonym of \"respect\" (v) is ___.","appreciate",["ignore", "attack", "discourage"],"Respect and appreciate are similar."),
+ mk(3,"Noha respects her mother because she ___.","never gives up, even when things are difficult",["is a famous scientist", "is very rich", "plays sports"],"Noha says her mother never gives up.")
+];
+var Q_EN11=[
+ mk(1,"We use the past simple for actions that ___.","started and ended in the past",["are happening now", "happen every day", "will happen tomorrow"],"The past simple describes finished past actions."),
+ mk(1,"Which is a key word for the past simple?","yesterday",["now", "every day", "tomorrow"],"Yesterday shows a past time."),
+ mk(1,"The past simple of \"buy\" is ___.","bought",["buyed", "buys", "boughten"],"Buy - bought - bought."),
+ mk(1,"The past simple of \"go\" is ___.","went",["goed", "gone", "goes"],"Go - went - gone."),
+ mk(1,"We ___ at the club yesterday.","were",["was", "are", "is"],"Use were with we."),
+ mk(2,"I ___ help my parents yesterday. (negative)","didn't",["don't", "wasn't", "not"],"Negative past simple: didn't + infinitive."),
+ mk(2,"Omar ___ tired last night.","was",["were", "is", "did"],"Use was with Omar."),
+ mk(2,"___ you help your parents yesterday?","Did",["Do", "Does", "Was"],"Past simple questions start with Did."),
+ mk(2,"What ___ Mazin do last Monday?","did",["does", "do", "was"],"Wh-word + did + subject + infinitive."),
+ mk(2,"We were at school last week. Complete: We ___ at school last week.","were",["was", "are", "did"],"Use were with we in the past."),
+ mk(3,"Who ___ you with the homework yesterday?","helped",["help", "helps", "helping"],"With Who as the subject, use the past form."),
+ mk(3,"Choose the correct question.","When did Nabil visit Paris?",["When did Nabil visited Paris?", "When Nabil visited Paris?", "When does Nabil visited Paris?"],"Did is followed by the infinitive."),
+ mk(3,"Choose the correct sentence.","I didn't help my parents yesterday.",["I didn't helped my parents yesterday.", "I not help my parents yesterday.", "I don't helped my parents yesterday."],"Use didn't + infinitive."),
+ mk(3,"How ___ your last summer vacation? It was great!","was",["were", "did", "is"],"Vacation is singular, so we use was."),
+ mk(3,"Which question matches \"Mazin wrote a story last Monday\"?","What did Mazin write last Monday?",["What did Mazin wrote last Monday?", "What Mazin wrote last Monday?", "What does Mazin write last Monday?"],"Use did + the infinitive write.")
+];
+var Q_EN12=[
+ mk(1,"Dr. Gamal Hemdan was a famous Egyptian ___.","geographer and writer",["doctor and swimmer", "actor and singer", "soldier and officer"],"He was a geographer and writer."),
+ mk(1,"Dr. Hemdan's most famous book is ___.","The Personality of Egypt",["The Magic Classroom", "Egypt's Vision", "The Suez Canal"],"His most famous book is The Personality of Egypt."),
+ mk(1,"Dr. Hemdan was born in 1928 in ___.","Qalyubia",["Aswan", "Alexandria", "Luxor"],"He was born in Qalyubia, Egypt."),
+ mk(1,"In Chapter Three, where was the glowing book?","On a crystal stand in the final room",["In the library", "On the invisible bridge", "Behind the golden door"],"The glowing book was on a crystal stand."),
+ mk(1,"A scientist who studies geology is a ___.","geologist",["geographer", "athlete", "actor"],"geology + -ist = geologist."),
+ mk(2,"The synonym of \"special\" is ___.","unique",["common", "usual", "bored"],"Special and unique are similar."),
+ mk(2,"Our team ___ the game last night. (not win)","lost",["losed", "loses", "lose"],"The past simple of lose is lost."),
+ mk(2,"Dr. Hemdan ___ many awards. (past of win)","won",["wined", "winned", "wins"],"The past simple of win is won."),
+ mk(2,"Which prefix makes \"correct\" mean the opposite?","in-",["un-", "dis-", "ir-"],"in- + correct = incorrect."),
+ mk(2,"To change the verb \"think\" into a noun, add the ___ \"-er\".","suffix",["prefix", "synonym", "antonym"],"A suffix is added to the end of a word."),
+ mk(3,"Which word is correct?","irresponsible",["unresponsible", "inresponsible", "disresponsible"],"ir- + responsible = irresponsible."),
+ mk(3,"Which word is the opposite of \"happy\" using a prefix?","unhappy",["inhappy", "dishappy", "irhappy"],"un- + happy = unhappy."),
+ mk(3,"Dr. Hemdan combined ___ to explain why Egypt is special.","geography, history and politics",["art, music and sports", "maths, English and science", "cooking, drawing and singing"],"He combined geography, history and politics."),
+ mk(3,"Dr. Hemdan believed Egypt's ___ made it powerful.","location",["climate", "size", "army"],"The text says Egypt's location made it powerful."),
+ mk(3,"\"Doing the right thing even when no one is watching\" describes ___.","honesty",["curiosity", "pride", "magic"],"Mr. Adam calls this honesty.")
+];
+var Q_EN13=[
+ mk(1,"Dr. Mohamed Ghoniem helped people with ___ diseases.","kidney",["heart", "eye", "lung"],"He worked to help people with kidney diseases."),
+ mk(1,"A person who swims is a ___.","swimmer",["swimming", "swim", "swimmed"],"swim + -er = swimmer."),
+ mk(1,"The story of a person's life is called a ___.","biography",["quote", "diagram", "project"],"A biography tells the story of a person's life."),
+ mk(1,"Which punctuation mark ends a question?","Question mark (?)",["Comma (,)", "Apostrophe (')", "Exclamation mark (!)"],"We put a question mark at the end of a question."),
+ mk(1,"The antonym of \"young\" is ___.","old",["teenage", "healthy", "national"],"Old is the opposite of young."),
+ mk(2,"The past simple of \"overcome\" is ___.","overcame",["overcomed", "overcomes", "overcoming"],"Overcome - overcame - overcome."),
+ mk(2,"The synonym of \"disease\" is ___.","illness",["health", "solution", "dedication"],"Illness has a similar meaning to disease."),
+ mk(2,"The noun of \"differ\" is formed with -ence: ___.","difference",["differion", "differer", "differy"],"differ + -ence = difference."),
+ mk(2,"The adjective of \"health\" is formed with -y: ___.","healthy",["healthal", "healther", "healthion"],"health + -y = healthy."),
+ mk(2,"Malak ___ every day to become a great swimmer.","trains",["challenge", "follow", "differ"],"Trains is a verb that fits the sentence."),
+ mk(3,"According to the text, true heroes are those who ___.","help people and make their communities stronger",["become famous abroad", "win many medals", "work alone"],"The text says true heroes help people and strengthen communities."),
+ mk(3,"Rana used different methods ___ studying English every day.","for",["at", "on", "by"],"The expression is \"method for\"."),
+ mk(3,"\"How ___ your school trip?\" \"It was amazing!\"","was",["did", "were", "do"],"Trip is singular, so we use was."),
+ mk(3,"\"Did you take pictures?\" \"Yes, I ___ many photos.\"","took",["take", "taken", "taked"],"The past simple of take is took."),
+ mk(3,"Which part of a biography tells why the person is famous?","Reason for Fame",["Birthplace and Date", "Quote", "Education and Training"],"The Reason for Fame part explains why a person is famous.")
+];
+var Q_MA1=[
+ mk(1,"A proportion is the equality of:","Two ratios",["Two sums", "Two differences", "Two products"],"A proportion states that two ratios (or two rates) are equal."),
+ mk(1,"If a/b = c/d, then the product of extremes equals the product of means. This means:","a × d = b × c",["a × b = c × d", "a × c = b × d", "a + d = b + c"],"Extremes are a and d; means are b and c, so a × d = b × c."),
+ mk(1,"Find x if x/4 = 6/8.","3",["2", "4", "6"],"x = 4 × 6 ÷ 8 = 24 ÷ 8 = 3."),
+ mk(1,"Which pair of ratios represents a proportion?","2/3 and 4/6",["2/3 and 4/5", "3/5 and 6/11", "1/2 and 3/5"],"4/6 simplifies to 2/3, so the two ratios are equal."),
+ mk(1,"Find x if 4/5 = 12/x.","15",["9", "16", "20"],"4 × x = 5 × 12 = 60, so x = 60 ÷ 4 = 15."),
+ mk(2,"Which proportion do the quantities 6, 9, 10, 15 form (in this order)?","6/9 = 10/15",["6/9 = 15/10", "6/15 = 9/10", "6/10 = 15/9"],"6 × 15 = 90 and 9 × 10 = 90, so 6/9 = 10/15."),
+ mk(2,"Which set of four quantities is NOT proportional (in the order given)?","5, 8, 10, 15",["3, 5, 9, 15", "4, 6, 10, 15", "2, 7, 6, 21"],"5 × 15 = 75 but 8 × 10 = 80, so the products are not equal."),
+ mk(2,"Find x if 7/(x − 1) = 14/6.","4",["3", "5", "6"],"x − 1 = 7 × 6 ÷ 14 = 3, so x = 3 + 1 = 4."),
+ mk(2,"If 5, 20, x, 36 are proportional quantities, find x.","9",["144", "12", "6"],"5/20 = x/36, so x = 5 × 36 ÷ 20 = 9."),
+ mk(2,"Which pair of rates represents a proportion?","90 km in 2 h and 225 km in 5 h",["60 km in 2 h and 150 km in 6 h", "40 pages in 5 h and 56 pages in 8 h", "10 L for 150 km and 15 L for 300 km"],"90 ÷ 2 = 45 km/h and 225 ÷ 5 = 45 km/h, so the rates are equal."),
+ mk(3,"A car uses 7 liters of gasoline for 84 km. How many liters does it need for 180 km at the same rate?","15",["12", "21", "2,160"],"7/x = 84/180, so x = 7 × 180 ÷ 84 = 15 liters."),
+ mk(3,"A worker packs 150 boxes in 5 hours. How many hours are needed to pack 360 boxes at the same rate?","12",["30", "10", "15"],"150/5 = 360/x, so x = 5 × 360 ÷ 150 = 12 hours."),
+ mk(3,"Find x if 3/(x + 2) = 9/15.","3",["5", "7", "1"],"x + 2 = 3 × 15 ÷ 9 = 5, so x = 5 − 2 = 3."),
+ mk(3,"Which table shows that the price is proportional to the mass (kg → LE)?","1→15, 2→30, 3→45",["1→15, 2→25, 3→35", "1→10, 2→18, 3→26", "1→5, 2→15, 3→45"],"Only here is the price/mass ratio constant (15), so the graph is a line through the origin."),
+ mk(3,"5 tickets cost 140 LE. A group paid 560 LE at the same price. How many tickets did they buy?","20",["15", "25", "112"],"5/140 = x/560, so x = 5 × 560 ÷ 140 = 20 tickets.")
+];
+var Q_MA2=[
+ mk(1,"The scale drawing equals:","length in drawing ÷ real length",["real length ÷ length in drawing", "length in drawing − real length", "length in drawing × real length"],"Scale = the length in the drawing divided by the real length."),
+ mk(1,"A scale drawing of 50 : 1 is used for:","Magnification",["Minimization", "Equal size", "Neither of them"],"A scale greater than 1 enlarges the object, so it is magnification."),
+ mk(1,"With a scale of 1 : 1000, every 1 cm in the drawing represents:","10 m",["1000 m", "100 m", "1 m"],"1 cm represents 1000 cm = 10 m."),
+ mk(1,"Convert 3 km to centimeters.","300,000 cm",["3,000 cm", "30,000 cm", "3,000,000 cm"],"1 km = 1000 m = 100,000 cm, so 3 km = 300,000 cm."),
+ mk(1,"A length of 4 cm in a drawing represents 200 cm in reality. What is the scale?","1 : 50",["50 : 1", "1 : 196", "1 : 800"],"4/200 = 1/50, so the scale is 1 : 50."),
+ mk(2,"On a map with scale 1 : 500,000 two cities are 4 cm apart. What is the real distance?","20 km",["2 km", "200 km", "2,000 km"],"4 × 500,000 = 2,000,000 cm = 20 km."),
+ mk(2,"The real distance is 12 km and the map scale is 1 : 200,000. What is the distance on the map?","6 cm",["60 cm", "600 cm", "0.6 cm"],"12 km = 1,200,000 cm; 1,200,000 ÷ 200,000 = 6 cm."),
+ mk(2,"A table 3 m long is drawn 6 cm long. What is the scale?","1 : 50",["2 : 1", "1 : 500", "1 : 5"],"3 m = 300 cm, so the scale is 6/300 = 1/50 (same units are needed)."),
+ mk(2,"An insect is 0.4 mm long and its picture is 8 cm long. What is the scale?","200 : 1",["1 : 200", "20 : 1", "80 : 1"],"8 cm = 80 mm, and 80 ÷ 0.4 = 200, so the scale is 200 : 1."),
+ mk(2,"Which scale drawing means every 1 cm represents 20 km?","1 : 2,000,000",["1 : 200,000", "1 : 20,000", "1 : 20"],"20 km = 2,000,000 cm, so the scale is 1 : 2,000,000."),
+ mk(3,"On a map every 1 cm represents 30 km. Two towns are 7.5 cm apart. What is the real distance?","225 km",["22.5 km", "210 km", "37.5 km"],"7.5 × 30 = 225 km."),
+ mk(3,"A square room model has side 6 cm; each 1 cm represents 1.5 m. What is the real area of the room?","81 m²",["36 m²", "9 m²", "54 m²"],"Real side = 6 × 1.5 = 9 m, so the area = 9 × 9 = 81 m²."),
+ mk(3,"A pitch is drawn 20 cm by 12 cm, and 1 cm represents 5 m. What is the real area?","6,000 m²",["240 m²", "1,200 m²", "300 m²"],"Real sides are 100 m and 60 m, so the area = 100 × 60 = 6,000 m²."),
+ mk(3,"On a map with scale 1 : 250,000, a car travels 90 km. How long is this route on the map?","36 cm",["360 cm", "3.6 cm", "18 cm"],"90 km = 9,000,000 cm; 9,000,000 ÷ 250,000 = 36 cm."),
+ mk(3,"On map A, 30 km is shown as 6 cm. How long is 30 km on map B with scale 1 : 1,000,000?","3 cm",["12 cm", "6 cm", "0.3 cm"],"30 km = 3,000,000 cm; ÷ 1,000,000 = 3 cm.")
+];
+var Q_MA3=[
+ mk(1,"400 LE is divided between two people in the ratio 3 : 1. What is the larger share?","300 LE",["100 LE", "200 LE", "120 LE"],"Parts = 4, one part = 100, so the larger share = 3 × 100 = 300 LE."),
+ mk(1,"What is the sum of the parts in the ratio 2 : 3 : 5?","10",["30", "8", "15"],"2 + 3 + 5 = 10."),
+ mk(1,"700 LE is divided in the ratio 2 : 5. What is the value of one part?","100 LE",["350 LE", "140 LE", "70 LE"],"Parts = 2 + 5 = 7, so one part = 700 ÷ 7 = 100 LE."),
+ mk(1,"Two shares are in the ratio 3 : 4 and the smaller share is 900 LE. What is the larger share?","1,200 LE",["675 LE", "300 LE", "3,600 LE"],"One part = 900 ÷ 3 = 300, so the larger = 4 × 300 = 1,200 LE."),
+ mk(1,"Mohamed's share is twice Ali's share. What is the ratio Mohamed : Ali?","2 : 1",["1 : 2", "3 : 1", "1 : 1"],"Twice means Mohamed has 2 parts for each 1 part of Ali."),
+ mk(2,"360 LE is divided among three people in the ratio 2 : 3 : 4. What is the largest share?","160 LE",["40 LE", "90 LE", "120 LE"],"Parts = 9, one part = 360 ÷ 9 = 40, so largest = 4 × 40 = 160 LE."),
+ mk(2,"Land is divided in the ratio 4 : 7 and the first share is 80 m². What is the total area?","220 m²",["140 m²", "560 m²", "100 m²"],"One part = 80 ÷ 4 = 20, total parts = 11, so the total = 11 × 20 = 220 m²."),
+ mk(2,"Two shares are in the ratio 3 : 5 and the difference between them is 80 LE. What is the larger share?","200 LE",["120 LE", "400 LE", "240 LE"],"Difference = 2 parts = 80, so one part = 40 and larger = 5 × 40 = 200 LE."),
+ mk(2,"Write the ratio 1/2 : 1/3 using whole numbers.","3 : 2",["2 : 3", "1 : 6", "3 : 4"],"Multiply both terms by the LCM 6: 6 × 1/2 = 3 and 6 × 1/3 = 2."),
+ mk(2,"A triangle with perimeter 120 cm has sides in the ratio 3 : 4 : 5. What is its longest side?","50 cm",["30 cm", "40 cm", "10 cm"],"Parts = 12, one part = 120 ÷ 12 = 10, so the longest side = 5 × 10 = 50 cm."),
+ mk(3,"Three partners invest 30,000, 50,000 and 40,000 LE. The profit is 24,000 LE. What is the second partner's share?","10,000 LE",["8,000 LE", "6,000 LE", "12,000 LE"],"Ratio 3 : 5 : 4, parts = 12, one part = 2,000, so second = 5 × 2,000 = 10,000 LE."),
+ mk(3,"Two partners invest 20,000 and 30,000 LE and lose 4,000 LE. What is the first partner's share of the loss?","1,600 LE",["2,400 LE", "2,000 LE", "800 LE"],"Ratio 2 : 3, one part = 4,000 ÷ 5 = 800, so first = 2 × 800 = 1,600 LE."),
+ mk(3,"A man leaves 360,000 LE. His wife gets 1/8; the rest is shared by a son and a daughter in the ratio 2 : 1. What does the daughter get?","105,000 LE",["120,000 LE", "210,000 LE", "157,500 LE"],"Wife = 45,000; remaining 315,000 ÷ 3 = 105,000 per part, so the daughter gets 1 part."),
+ mk(3,"An alloy of 480 g contains three metals in the ratio 1/2 : 1/3 : 1/6. What is the mass of the middle metal (1/3)?","160 g",["240 g", "80 g", "96 g"],"Ratio = 3 : 2 : 1, one part = 480 ÷ 6 = 80 g, so the middle metal = 2 × 80 = 160 g."),
+ mk(3,"Two brothers share money in the ratio 2/5 and the difference between their shares is 600 LE. What is the larger share?","1,000 LE",["400 LE", "1,500 LE", "1,200 LE"],"Ratio 2 : 5, difference = 3 parts = 600, one part = 200, so larger = 5 × 200 = 1,000 LE.")
+];
+var Q_MA4=[
+ mk(1,"The discount value of an item equals:","original price − price after discount",["original price + price after discount", "price after discount ÷ original price", "original price × price after discount"],"Discount value = original price minus the price after the discount."),
+ mk(1,"Find 20% of 350 LE.","70 LE",["7 LE", "700 LE", "30 LE"],"350 × 20/100 = 70."),
+ mk(1,"A price is reduced from 800 LE to 600 LE. What is the discount rate?","25%",["33.3%", "75%", "20%"],"Discount = 200, and 200 ÷ 800 × 100% = 25%."),
+ mk(1,"A 150 LE item has a 20% discount. What is its price after the discount?","120 LE",["30 LE", "130 LE", "180 LE"],"Discount = 30, so the price = 150 − 30 = 120 LE."),
+ mk(1,"The increase rate equals:","increase value ÷ original price × 100%",["increase value ÷ new price × 100%", "original price ÷ increase value × 100%", "new price ÷ original price × 100%"],"Rate of increase is based on the original price."),
+ mk(2,"A phone price rises from 4,000 LE to 4,600 LE. What is the increase rate?","15%",["13.04%", "60%", "10%"],"Increase = 600, and 600 ÷ 4,000 × 100% = 15%."),
+ mk(2,"After a 30% discount, a laptop costs 2,100 LE. What was the original price?","3,000 LE",["2,730 LE", "6,300 LE", "1,470 LE"],"2,100 is 70% of the original, so original = 2,100 × 100 ÷ 70 = 3,000 LE."),
+ mk(2,"A meal costs 400 LE and 14% tax is added. How much is paid?","456 LE",["56 LE", "414 LE", "344 LE"],"Tax = 400 × 14% = 56, so the total = 400 + 56 = 456 LE."),
+ mk(2,"A man deposits 12,000 LE at 8% annual interest. What is the total after one year?","12,960 LE",["960 LE", "12,008 LE", "11,040 LE"],"Interest = 12,000 × 8% = 960, so total = 12,000 + 960 = 12,960 LE."),
+ mk(2,"A 640 LE item is sold with a 25% discount. What is the selling price?","480 LE",["160 LE", "615 LE", "800 LE"],"Discount = 160, so the price = 640 − 160 = 480 LE."),
+ mk(3,"A jacket costs 1,500 LE. It gets a 20% discount, then 14% tax on the discounted price. What is the final price?","1,368 LE",["1,410 LE", "1,200 LE", "1,710 LE"],"After discount: 1,200; tax = 1,200 × 14% = 168; total = 1,368 LE."),
+ mk(3,"A TV listed at 9,000 LE is sold for 7,200 LE. What is the discount rate?","20%",["25%", "80%", "18%"],"Discount = 1,800, and 1,800 ÷ 9,000 × 100% = 20%."),
+ mk(3,"A price rose by 20% to reach 3,600 LE. What was the price before the rise?","3,000 LE",["2,880 LE", "4,320 LE", "3,420 LE"],"3,600 is 120% of the original, so original = 3,600 × 100 ÷ 120 = 3,000 LE."),
+ mk(3,"A price of 500 LE increases by 20%, then decreases by 20%. What is the final price?","480 LE",["500 LE", "520 LE", "600 LE"],"500 × 1.2 = 600, then 600 × 0.8 = 480 LE (the 20% is taken from a different base)."),
+ mk(3,"A shirt costs 400 LE. Shop A gives 30% off. Shop B gives 20% off, then 10% off the new price. How much cheaper is shop A?","8 LE",["0 LE", "12 LE", "20 LE"],"A: 400 × 0.7 = 280. B: 400 × 0.8 × 0.9 = 288. Difference = 8 LE.")
+];
+var Q_SO2=[
+ mk(1,"أغلب سطح قارة إفريقيا يتكون من:","هضاب واسعة",["جبال التوائية عالية", "سهول فيضية", "جزر متناثرة"],"أغلب سطح القارة يتكون من هضاب واسعة."),
+ mk(1,"أي هضبة تقع شرق القارة وتعد أعلى هضاب القارة؟","هضبة الحبشة",["هضبة شمال إفريقيا", "هضبة البحيرات الاستوائية", "الهضبة الجنوبية"],"هضبة الحبشة (الإثيوبية) في شرق القارة وهي أعلى هضابها."),
+ mk(1,"ما أكبر جزر قارة إفريقيا؟","مدغشقر",["جزر القمر", "جزيرة كوبا", "جزيرة سيشل"],"مدغشقر أكبر جزر القارة وتقع في المحيط الهندي."),
+ mk(1,"ما أعلى قمة جبلية في قارة إفريقيا؟","جبل كلمنجارو",["جبل كينيا", "جبل توبقال", "جبل شايب البنات"],"جبل كلمنجارو هو أعلى قمة جبلية في إفريقيا."),
+ mk(1,"أي هضبة تمر بها دائرة الاستواء وسط القارة؟","هضبة البحيرات الاستوائية",["هضبة الحبشة", "الهضبة الجنوبية", "هضبة شمال إفريقيا"],"دائرة الاستواء تمر بهضبة البحيرات الاستوائية في وسط القارة."),
+ mk(2,"ينتمي جبل الكاب في جنوب القارة إلى الجبال:","الالتوائية",["البركانية", "الانكسارية", "الرملية"],"جبال الكاب وأطلس من الجبال الالتوائية."),
+ mk(2,"ينتمي جبل شايب البنات في مصر إلى الجبال:","الانكسارية",["الالتوائية", "البركانية", "الجليدية"],"شايب البنات أعلى قمة في سلسلة جبال البحر الأحمر الانكسارية."),
+ mk(2,"أي مما يلي يقع في مصر ضمن مظاهر هضبة شمال إفريقيا؟","منخفض القطارة",["واحة الجوف", "هضبة الشطوط", "جبل توبقال"],"منخفض القطارة في مصر، أما الجوف ففي ليبيا والشطوط في الجزائر."),
+ mk(2,"أي السهول الساحلية ضيقة وغنية بالثروات المعدنية ومصادر الطاقة؟","سهول البحر الأحمر",["سهول المحيط الأطلنطي", "سهول البحر المتوسط في مصر", "سهول وادي النيل"],"سهول البحر الأحمر ضيقة لاقتراب الجبال وغنية بالمعادن والطاقة."),
+ mk(2,"أي هضبة يوجد في جزئها الشرقي الأخدود الإفريقي العظيم؟","الهضبة الجنوبية",["هضبة الحبشة", "هضبة شمال إفريقيا", "هضبة البحيرات الاستوائية"],"الأخدود الإفريقي العظيم يوجد في الجزء الشرقي من الهضبة الجنوبية."),
+ mk(3,"بم تفسر خصوبة تربة هضبة الحبشة؟","بسبب الطفوح البركانية",["بسبب كثرة الصحاري", "بسبب انخفاضها الشديد", "بسبب وجود الأخدود الإفريقي"],"تربة الحبشة خصبة بسبب الطفوح البركانية التي كونت سطحها."),
+ mk(3,"لماذا يتكون الجليد فوق قمة كلمنجارو رغم وقوعه في المنطقة الاستوائية الحارة؟","لأنه أعلى قمة جبلية في القارة",["لأنه يقع قرب القطب", "لأنه جبل التوائي", "لأنه يقع على ساحل المحيط"],"شدة ارتفاع القمة تؤدي لتكون الجليد فوقها رغم الحرارة."),
+ mk(3,"بم تفسر ضيق السهول الساحلية في بلاد المغرب العربي؟","لاقتراب جبال أطلس من الساحل",["لوجود الأخدود الإفريقي", "لكثرة الأنهار الفيضية", "لانخفاض الأرض جدًّا"],"اقتراب المرتفعات من الساحل (جبال أطلس) يجعل السهل ضيقًا."),
+ mk(3,"بم تفسر خصوبة تربة سهول وادي النيل؟","لأنها تكونت من الطمي المنقول من هضبة الحبشة",["لأنها تكونت من الرمال الصحراوية", "لأنها بركانية الأصل", "لأنها تسقط عليها أمطار استوائية"],"الطمي المنقول من هضبة الحبشة كوّن سهول وادي النيل الخصبة."),
+ mk(3,"ما الفرق بين سهول المحيط الهندي في تنزانيا وكينيا؟","واسعة في تنزانيا وشريط ضيق في كينيا",["ضيقة في تنزانيا وواسعة في كينيا", "واسعة في الدولتين", "ضيقة في الدولتين"],"في كينيا شريط ضيق بين الساحل وهضبة البحيرات، وفي تنزانيا سهول واسعة.")
+];
+var Q_SO3=[
+ mk(1,"ماذا تعني كلمة «الأندوجو» في اللغة السواحلية؟","الإخاء",["التعاون", "النهر", "الحوض"],"كلمة الأندوجو تعني الإخاء باللغة السواحلية."),
+ mk(1,"أي دولة اقترحت إنشاء تجمع الأندوجو؟","مصر",["السودان", "إثيوبيا", "أوغندا"],"مصر اقترحت إنشاء التجمع وتم إنشاؤه عام 1983م."),
+ mk(1,"أي بحيرة تعد ثاني أكبر البحيرات الطبيعية العذبة في العالم؟","بحيرة فيكتوريا",["بحيرة كيوجا", "بحيرة تانا", "بحيرة ألبرت"],"بحيرة فيكتوريا ثاني أكبر البحيرات العذبة في العالم."),
+ mk(1,"أين تقع المنابع الموسمية لنهر النيل؟","في هضبة الحبشة",["في هضبة البحيرات الاستوائية", "في الهضبة الجنوبية", "في هضبة شمال إفريقيا"],"المنابع الموسمية (الإثيوبية) تقع في هضبة الحبشة."),
+ mk(1,"أي حضارة قامت في شمال السودان حول نهر النيل؟","حضارة كوش",["حضارة أكسوم", "حضارة قرطاج", "الحضارة المصرية القديمة"],"أقام الكوشيون دولة عظيمة في شمال السودان حول النيل."),
+ mk(2,"أي نهر من روافد المنابع الموسمية لنهر النيل؟","نهر السوباط",["نهر كاجيرا", "نهر النيجر", "نهر الكونغو"],"السوباط من روافد المنابع الموسمية، أما كاجيرا فيصب في فيكتوريا."),
+ mk(2,"في أي دولة حفرت مصر عشرات الآبار ضمن جهودها المائية؟","كينيا",["تنزانيا", "أوغندا", "السودان"],"ساهمت مصر بحفر عشرات الآبار في كينيا."),
+ mk(2,"أي اتفاقية نصت على عدم قيام دول الحوض بمشروعات على النيل دون اتفاق مسبق مع مصر؟","اتفاقية 1929م",["اتفاقية 2015م", "اتفاقية 1983م", "اتفاقية 2011م"],"اتفاقية 1929م نصت على ذلك، أما اتفاقية 2015م فبين مصر وإثيوبيا والسودان."),
+ mk(2,"أي حضارة اشتهرت بصناعة الفخار والزجاج وتصدير الذهب والعاج؟","حضارة أكسوم",["حضارة قرطاج", "حضارة كوش", "الحضارة المصرية القديمة"],"اشتهرت أكسوم بتصدير الذهب والعاج وبصناعة الفخار والزجاج."),
+ mk(2,"أي مما يلي من جهود مصر في السودان؟","دفع تكاليف إنشاء خزان جبل الأولياء",["إنشاء سد أوين", "حفر عشرات الآبار", "إنشاء مركز للبحوث المائية"],"ساهمت مصر في تكاليف خزان جبل الأولياء لتوليد الكهرباء."),
+ mk(3,"بم تفسر أن نهر النيل نهر دولي؟","لامتداد مجراه وروافده داخل أراضي إحدى عشرة دولة",["لأنه يصب في المحيط الأطلنطي", "لأن منابعه كلها في مصر", "لأنه يجري في الصحراء فقط"],"النهر الدولي يمتد مجراه ورافده داخل أكثر من دولة."),
+ mk(3,"بم تفسر أن المنبع الاستوائي هو المنبع الدائم للنيل؟","لأن الأمطار تسقط عليه طوال العام",["لأنه يقع في أرض صحراوية", "لأن الأمطار تسقط عليه صيفًا فقط", "لأنه أقرب منابع النيل إلى مصر"],"هضبة البحيرات عند خط الاستواء فتسقط عليها الأمطار طوال العام."),
+ mk(3,"لماذا لا يصل إلى مصر من مياه المنابع الاستوائية إلا كميات قليلة؟","بسبب المستنقعات وزيادة البخر",["بسبب ضيق مجرى النهر", "بسبب قلة الأمطار", "بسبب كثرة السدود في مصر"],"المستنقعات وزيادة البخر تفقدان معظم مياه المنابع الاستوائية."),
+ mk(3,"لماذا أنشأ الفينيقيون مدينة قرطاج على البحر المتوسط؟","لتأمين رحلاتهم التجارية من فينيقيا إلى إسبانيا",["للاستفادة من مياه النيل", "لزراعة الأراضي الخصبة", "لاستخراج الذهب والعاج"],"أسس الفينيقيون قرطاج لتأمين رحلاتهم التجارية إلى إسبانيا."),
+ mk(3,"ما دليل تأثر الكوشيين بالحضارة المصرية القديمة؟","بناء أهرامات مروى وعبادة آمون وأوزوريس",["صناعة الفخار والزجاج", "تأسيس مدينة قرطاج", "الاعتماد على التجارة البحرية فقط"],"ظهر التأثر في بناء الأهرامات وعبادة معبودات مصرية مثل آمون وإيزيس.")
+];
+var Q_SO4=[
+ mk(1,"من الملك الذي وحّد مملكتي الشمال والجنوب في العصر العتيق؟","نعرمر (مينا)",["زوسر", "خوفو", "سنفرو"],"وحّد نعرمر (مينا) مملكتي الشمال والجنوب وأسس الأسرة الأولى."),
+ mk(1,"ما عاصمة مصر الموحدة التي أسسها الملك مينا؟","منف (من - نفر)",["طيبة", "إثيت تاوى", "أواريس"],"أسس مينا عاصمة مصر الموحدة وهي مدينة «من - نفر»."),
+ mk(1,"من صاحب الهرم المدرج بسقارة؟","الملك زوسر",["الملك خوفو", "الملك خفرع", "الملك سنفرو"],"الملك زوسر شيّد الهرم المدرج بسقارة وزيره إيمحوتب."),
+ mk(1,"من الملك الذي شيّد الهرم الأكبر على هضبة الجيزة؟","الملك خوفو",["الملك خفرع", "الملك زوسر", "الملك أوناس"],"شيّد خوفو الهرم الأكبر على هضبة الجيزة."),
+ mk(1,"ماذا نسمي النصوص الدينية المنقوشة بالهيروغليفية على جدران حجرات الأهرام؟","نصوص الأهرام",["المسلات", "المصاطب", "الجنادل"],"نصوص الأهرام هي نصوص دينية نُقشت على الجدران الداخلية للأهرام."),
+ mk(2,"تمثال الكاتب المصري الجالس يعد من تماثيل:","في وضعية جديدة",["الملوك", "النبلاء", "المعبودات"],"تمثال الكاتب الجالس من التماثيل في وضعية جديدة."),
+ mk(2,"تمثال كاعبر (شيخ البلد) يعد من تماثيل:","النبلاء",["الملوك", "المعبودات", "الكتبة الجالسين"],"تمثال كاعبر مثال لنحت تماثيل النبلاء."),
+ mk(2,"أي مما يلي من أعمال الملك سنفرو؟","إرسال أسطول من أربعين سفينة إلى فينيقيا",["بناء الهرم المدرج", "تشييد معابد الشمس في أبي صير", "كتابة نصوص الأهرام"],"أرسل سنفرو أسطولًا إلى فينيقيا لإحضار خشب الأرز."),
+ mk(2,"من الملك الذي أمر بنحت تمثال «أبو الهول»؟","الملك خفرع",["الملك خوفو", "الملك زوسر", "الملك أوسركاف"],"أمر خفرع بنحت أبو الهول وهو صاحب الهرم الأوسط."),
+ mk(2,"انتشرت عبادة المعبود حورس (الصقر) المصري في دولة إفريقية هي:","أوغندا",["الجزائر", "تونس", "رواندا"],"من آثار علاقة مصر بإفريقيا انتشار عبادة حورس في أوغندا."),
+ mk(3,"لماذا سُميت الدولة القديمة بعصر بناة الأهرام؟","لاهتمام ملوكها ببناء مقابرهم على شكل أهرامات",["لأن ملوكها وحدوا القطرين", "لأن عاصمتها هي منف", "لأنها بدأت بعد الهكسوس"],"اهتم ملوك الدولة القديمة ببناء مقابرهم على شكل أهرامات."),
+ mk(3,"بم تفسر تسمية العصر العتيق بعصر البناء والتأسيس؟","لأنه بدأ بتوحيد القطرين وتأسيس عاصمة موحدة",["لأنه بنى الهرم الأكبر", "لأنه بدأ بطرد الهكسوس", "لأنه شهد حفر قناة السويس"],"بدأ العصر بتوحيد مينا للشمال والجنوب وتأسيس العاصمة منف."),
+ mk(3,"لماذا أرسل الملك سنفرو أسطولًا بحريًّا إلى فينيقيا؟","لإحضار أخشاب شجر الأرز",["لإحضار الذهب والعاج", "لبناء الهرم الأكبر", "لتأمين الحدود الجنوبية"],"أُرسل الأسطول لإحضار أخشاب شجر الأرز من فينيقيا."),
+ mk(3,"ماذا نتج عن ازدياد نفوذ كهنة الإله رع في نهاية الأسرة الرابعة؟","وصل كبيرهم أوسركاف إلى الحكم وأسس الأسرة الخامسة",["قامت ثورة أنهت حكم الأسرة الثالثة", "بدأ عصر الدولة الوسطى", "تولى الهكسوس حكم البلاد"],"استطاع أوسركاف الوصول للحكم وأسس الأسرة الخامسة."),
+ mk(3,"ما الأسباب التي أدت إلى سقوط الدولة القديمة في أواخر عهد بيبي الثاني؟","ضعف السلطة المركزية وازدياد نفوذ حكام الأقاليم وزيادة الأعباء على الفلاح",["غزو الهكسوس للبلاد واحتلال منف", "جفاف نهر النيل لسنوات طويلة", "انتقال العاصمة إلى طيبة"],"تدهورت الأحوال فقامت ثورة عارمة وانتهت الدولة القديمة.")
+];
+var Q_SO5=[
+ mk(1,"بماذا سُمي عصر الدولة الوسطى؟","عصر الرخاء الاقتصادي",["عصر المجد الحربي", "عصر بناة الأهرام", "عصر الاضمحلال"],"سُمي عصر الرخاء الاقتصادي للإنجازات التي شهدها."),
+ mk(1,"من مؤسس الأسرة الثانية عشرة؟","الملك أمنمحات الأول",["الملك منتوحتب الثاني", "الملك سنوسرت الثالث", "الملك أحمس الأول"],"أمنمحات الأول هو مؤسس الأسرة الثانية عشرة."),
+ mk(1,"إلى أي مدينة نقل أمنمحات الأول العاصمة من طيبة؟","إثيت تاوى",["منف", "أواريس", "هليوبوليس"],"نقل أمنمحات الأول العاصمة إلى إثيت تاوى في موقع متوسط."),
+ mk(1,"ما القناة التي حفرها سنوسرت الثالث لتربط البحر الأحمر بالمتوسط عن طريق النيل؟","قناة سيزوستريس",["قناة السويس", "قناة اللاهون", "قناة إثيت تاوى"],"حفر سنوسرت الثالث قناة سيزوستريس عبر نهر النيل."),
+ mk(1,"من أين جاءت قبائل الهكسوس؟","من وسط آسيا",["من بلاد بونت", "من كوش جنوبًا", "من ليبيا غربًا"],"الهكسوس مجموعة من القبائل جاءت من وسط آسيا."),
+ mk(2,"من الملك الذي أقام سد اللاهون عند مدخل بحيرة موريس؟","الملك أمنمحات الثالث",["الملك أمنمحات الأول", "الملك سنوسرت الثالث", "الملك كامس"],"أقام أمنمحات الثالث سد اللاهون لتخزين مياه الفيضان."),
+ mk(2,"من الملكة التي كانت آخر حكام الأسرة الثانية عشرة؟","الملكة سبك نفرو",["الملكة حتشبسوت", "الملكة إياح حتب", "الملكة نفرتاري"],"سبك نفرو آخر حكام الأسرة الثانية عشرة."),
+ mk(2,"من الملك الذي أقام حصني سمنة وقمنة عند الجندل الثاني؟","الملك سنوسرت الثالث",["الملك أمنمحات الأول", "الملك منتوحتب الثاني", "الملك أحمس الأول"],"بنى سنوسرت الثالث حصني سمنة وقمنة لتأمين الحدود الجنوبية."),
+ mk(2,"ما المدينة التي اتخذها الهكسوس عاصمة لهم؟","أواريس",["منف", "طيبة", "إثيت تاوى"],"اتخذ الهكسوس أواريس في شرق الدلتا عاصمة لهم."),
+ mk(2,"من الملك الذي بدأ النضال الحقيقي لتحرير مصر من الهكسوس؟","الملك سقنن رع الثاني",["الملك كامس", "الملك أحمس الأول", "الملك أمنمحات الثالث"],"بدأ سقنن رع النضال وقُتل في ساحة المعركة."),
+ mk(3,"بم تفسر سقوط الدولة الوسطى في يد الهكسوس؟","ضعف الملوك وزيادة الصراعات بين حكام الأقاليم",["قوة الجيش المصري", "اتساع الأراضي الزراعية", "كثرة الحصون على الحدود"],"ضعف الملوك والصراع بين حكام الأقاليم مكّنا الهكسوس من مصر."),
+ mk(3,"لماذا أقام المصريون مراكز ومحطات تجارية على طول نهر النيل جنوبًا؟","لتخزين وتوزيع السلع المستوردة والمصدرة",["لحماية الحدود من الليبيين", "لاستخراج الذهب من سيناء", "لتخزين مياه الفيضان"],"استخدمت المراكز في تخزين وتوزيع السلع المستوردة والمصدّرة."),
+ mk(3,"لماذا أقام الملك أمنمحات الثالث سد اللاهون؟","لتخزين مياه الفيضان وحماية البلاد من المجاعة",["لربط البحر الأحمر بالمتوسط", "لحماية الدلتا من الليبيين", "لتأمين الحدود الجنوبية"],"خُزنت مياه الفيضان لحماية البلاد من المجاعة وللتوسع الزراعي."),
+ mk(3,"ما نتيجة حفر قناة سيزوستريس؟","زيادة حركة التجارة بين مصر وجيرانها",["طرد الهكسوس من الدلتا", "ضعف السلطة المركزية", "نقل العاصمة إلى طيبة"],"نتج عن حفر القناة زيادة حركة التجارة بين مصر وجيرانها."),
+ mk(3,"لماذا قام الملك كامس بحملة مفاجئة على أرض كوش؟","لإجبار أميرها على قطع الإمدادات عن الهكسوس",["لاستخراج المعادن من أراضيها", "لبناء حصون عند الجندل الثاني", "لنقل العاصمة إليها"],"أراد قطع الإمدادات التي تصل الهكسوس عن طريق النيل.")
+];
+var Q_SO6=[
+ mk(1,"ماذا يسمى عصر الدولة الحديثة؟","عصر المجد الحربي",["عصر الرخاء الاقتصادي", "عصر بناة الأهرام", "عصر الانتفاضة"],"عُرف عصر الدولة الحديثة بعصر المجد الحربي وبناء الإمبراطورية."),
+ mk(1,"من مؤسس الدولة الحديثة؟","الملك أحمس الأول",["الملك تحتمس الثالث", "الملك رمسيس الثاني", "الملك توت عنخ آمون"],"أحمس الأول هو مؤسس الدولة الحديثة بعد طرد الهكسوس."),
+ mk(1,"من الملك الذي دعا إلى عبادة إله واحد هو «آتون»؟","الملك إخناتون",["الملك تحتمس الأول", "الملك رمسيس الثالث", "الملك أحمس الأول"],"إخناتون (أمنحتب الرابع) دعا لعبادة آتون ورمزه قرص الشمس."),
+ mk(1,"في أي عام اكتُشفت مقبرة الملك توت عنخ آمون كاملة؟","1922م",["1979م", "2011م", "1983م"],"اكتشفت مقبرته كاملة عام 1922م في وادي الملوك بالأقصر."),
+ mk(1,"من الملكة التي أرسلت بعثة تجارية شهيرة إلى بلاد بونت؟","الملكة حتشبسوت",["الملكة سبك نفرو", "الملكة إياح حتب", "الملكة نفرتاري"],"أرسلت حتشبسوت بعثة إلى بونت صُورت على جدران معبد الدير البحري."),
+ mk(2,"معركة مجدو دارت بين الملك تحتمس الثالث و:","أمراء آسيا بقيادة أمير قادش",["الحيثيين", "الليبيين", "الهكسوس"],"حارب تحتمس الثالث أمراء آسيا بقيادة أمير قادش في مجدو."),
+ mk(2,"معركة قادش دارت بين الملك رمسيس الثاني و:","الحيثيين",["الهكسوس", "شعوب البحر المتوسط", "الليبيين"],"قادش كانت بين رمسيس الثاني والحيثيين."),
+ mk(2,"من الملك الذي أمر بنحت معبدين في منطقة أبو سمبل؟","الملك رمسيس الثاني",["الملك رمسيس الثالث", "الملك تحتمس الأول", "الملك توت عنخ آمون"],"أمر رمسيس الثاني بنحت معبدين أحدهما له والآخر لزوجته نفرتاري."),
+ mk(2,"من الملك الذي وصلت إمبراطوريته إلى ما وراء الجندل الرابع بالسودان؟","الملك تحتمس الثالث",["الملك أحمس الأول", "الملك رمسيس الثاني", "الملك أمنمحات الأول"],"أقام تحتمس الثالث إمبراطورية امتدت إلى ما وراء الجندل الرابع."),
+ mk(2,"من المهندس الذي اختار وادي الملوك ليدفن فيه الملك تحتمس الأول؟","إنيني",["إيمحوتب", "سنموت", "أمنمحات"],"اختار المهندس إنيني وادي الملوك ليُدفن فيه الملوك."),
+ mk(3,"لماذا سُمي عصر رمسيس الثاني بعصر الإمبراطورية الثانية؟","لأن الدولة المصرية وصلت لقمة مجدها في عهده",["لأنه أسس الدولة الحديثة", "لأنه طرد الهكسوس", "لأنه نقل العاصمة إلى طيبة"],"وصلت الدولة لقمة مجدها في فترة حكم رمسيس الثاني."),
+ mk(3,"بم تفسر ضعف البلاد بعد انتهاء حكم الملك رمسيس الثالث؟","ضعف الملوك وتدخل كهنة آمون في شئون الحكم",["هزيمة المصريين من الحيثيين", "جفاف نهر النيل", "ثورة الفلاحين على الكهنة"],"ضعف الملوك وتدخل كهنة آمون أضعفا البلاد."),
+ mk(3,"بم تفسر شهرة الملك توت عنخ آمون؟","لاكتشاف مقبرته كاملة وبها كنوز أثرية لا مثيل لها",["لأنه أسس إمبراطورية واسعة", "لأنه هزم الحيثيين في قادش", "لأنه بنى الهرم الأكبر"],"مقبرته اكتُشفت كاملة بكنوزها وتعبر عن تقدم الفنون."),
+ mk(3,"ما أهم نتائج معركة قادش؟","إبرام أول معاهدة سلام دولية مسجلة في التاريخ",["استسلام أمراء آسيا للملك", "طرد الهكسوس من مصر", "حفر قناة بين البحرين"],"انتصر رمسيس واضطر الحيثيون لطلب الصلح فأُبرمت أول معاهدة سلام دولية."),
+ mk(3,"لماذا أخذ الملك تحتمس الثالث بعض أبناء أمراء آسيا معه إلى مصر؟","ليتعلموا العادات المصرية ويحبوا مصر",["ليعاقبهم على التمرد", "ليدفع بهم إلى الجيش", "ليبنوا المعابد في طيبة"],"ليتعلموا العادات والتقاليد المصرية ويصبحوا أتباعًا مخلصين.")
+];
+var Q_SO7=[
+ mk(1,"أي مما يلي مكوّن حي في النظام البيئي؟","البكتيريا",["التربة", "الرطوبة", "الصخور"],"الكائنات الدقيقة كالبكتيريا والفطريات من المكونات الحية."),
+ mk(1,"بين أي دائرتي عرض يمتد نظام الغابات المدارية المطيرة بشكل رئيسي؟","10° شمالًا و10° جنوبًا",["30° و45° شمالًا", "20° و30° جنوبًا", "45° و60° شمالًا"],"تمتد الغابات المطيرة بين دائرتي عرض 10° شمالًا و10° جنوبًا."),
+ mk(1,"أي هذه الأشجار تنمو في الغابات المدارية المطيرة؟","المطاط",["الأرز", "الصنوبر", "البلوط الفليني"],"المطاط من أشجار الغابات المطيرة، أما الأرز والصنوبر فمن غابات المتوسط."),
+ mk(1,"في أي فصل يسقط المطر على غابات البحر المتوسط؟","الشتاء",["الصيف", "طوال العام", "الخريف فقط"],"مناخ غابات المتوسط حار جاف صيفًا ودافئ ممطر شتاءً."),
+ mk(1,"أين تقع منطقة الكاب التي تنتشر بها غابات البحر المتوسط؟","أقصى جنوب غرب القارة",["أقصى شمال شرق القارة", "وسط القارة", "شرق جزيرة مدغشقر"],"منطقة الكاب في أقصى جنوب غرب القارة."),
+ mk(2,"أي مما يلي سبب طبيعي لاختلال التوازن البيئي؟","الثورات البركانية",["الرعي الجائر", "إزالة الغابات", "استخدام المبيدات"],"الزلازل والثورات البركانية والأعاصير أسباب طبيعية."),
+ mk(2,"أي مما يلي من النظم البيئية البشرية؟","الأراضي الزراعية",["الغابات", "الحشائش", "المياه المالحة"],"النظم البشرية تشمل المناطق العمرانية والأراضي الزراعية."),
+ mk(2,"أي الحيوانات التالية تعيش في غابات البحر المتوسط؟","الثعالب والذئاب",["القردة والنمور", "التماسيح والأفاعي", "النمل الأبيض"],"من حيوانات غابات المتوسط الأغنام والماعز والثعالب والذئاب."),
+ mk(2,"ماذا نسمي الفرق بين متوسط درجة الحرارة لأعلى شهور السنة وأدناها؟","المدى الحراري السنوي",["الرطوبة النسبية", "التوازن البيئي", "الضغط الجوي"],"المدى الحراري السنوي هو الفرق بين أعلى شهور السنة حرارة وأدناها."),
+ mk(2,"أي نظام بيئي تربته حمراء وفقيرة بالأملاح المعدنية القابلة للذوبان؟","الغابات المدارية المطيرة",["غابات البحر المتوسط", "الصحراء", "الحشائش"],"تربة الغابات المطيرة حمراء لغناها بأكاسيد الحديد."),
+ mk(3,"بم تفسر ارتفاع الرطوبة النسبية في الغابات المدارية المطيرة؟","بسبب كثرة التبخر",["بسبب قلة الأمطار", "بسبب انخفاض الحرارة", "بسبب هبوب الرياح الباردة"],"كثرة التبخر ترفع نسبة بخار الماء في الهواء."),
+ mk(3,"بم تفسر ندرة الحيوانات الضخمة آكلة العشب في الغابات المطيرة؟","بسبب صعوبة تحركها بين أشجار الغابة",["بسبب قلة الأمطار", "بسبب انتشار الحرائق", "بسبب برودة الجو"],"الأشجار الكثيفة تصعّب تحرك الحيوانات الضخمة."),
+ mk(3,"بم تفسر أن أشجار غابات البحر المتوسط دائمة الخضرة؟","لتكيفها مع المناخ بجذور عميقة وأوراق صغيرة مغطاة بطبقة شمعية",["لأن الأمطار تسقط عليها طوال العام", "لأن تربتها حمراء غنية بالحديد", "لأن أوراقها كبيرة"],"الجذور العميقة والطبقة الشمعية تقلل الفاقد بالنتح."),
+ mk(3,"ما نتيجة كثافة أشجار الغابات المطيرة وتشابك أغصانها؟","منع الضوء من الوصول إلى الأرض فتكثر النباتات المتسلقة والطفيلية",["انخفاض درجة الحرارة طوال العام", "قلة سقوط الأمطار", "زيادة الحيوانات الضخمة"],"لا يصل الضوء للأرض فتكثر المتسلقة والطفيلية."),
+ mk(3,"بم تفسر تعرض غابات البحر المتوسط في إفريقيا لحالات الجفاف؟","لقلة سقوط الأمطار في بعض السنوات",["لكثرة قطع الأشجار للوقود", "لارتفاع الرطوبة النسبية", "لزيادة الصيد الجائر"],"قلة الأمطار تؤدي لموت الأشجار وتدهور التربة.")
+];
+var LESSONS=[
+ {key:'africa1',base:100,subject:'social',unit:"الوحدة الأولى · الدرس الأول",name:"قارة إفريقيا (الموقع والكشوف الجغرافية)",desc:"موقع قارة إفريقيا وأهميتها والكشوف الجغرافية.",art:'tile',qs:Q_AFRICA,tile:{sym:'Af',z:'',el:'إفريقيا'},
+  lv:[{sym:'Af',z:1,el:'Easy',blurb:"المساحة والبحار والجيران"},{sym:'Af',z:2,el:'Medium',blurb:"الموقع والأهمية والحضارات"},{sym:'Af',z:3,el:'Hard',blurb:"الكشوف الجغرافية والاستعمار"}]},
+ {key:"ar1",base:2000,subject:"arabic",unit:"الوحدة الأولى · الدرس الأول",name:"مصر مهد العلم",desc:"نص استماع عن كلمة د. أحمد زويل عند تسلمه جائزة نوبل.",art:'tile',qs:Q_AR1,tile:{sym:"ز",z:'',el:"استماع"},
+  lv:[{sym:"ز",z:1,el:"Easy",blurb:"معلومات عامة عن زويل"},{sym:"ز",z:2,el:"Medium",blurb:"المفردات والسيرة"},{sym:"ز",z:3,el:"Hard",blurb:"المعاني والدلالات"}]},
+ {key:"ar2",base:2020,subject:"arabic",unit:"الوحدة الأولى · الدرس الثاني",name:"أسطورة مصرية (البطل أحمد منسي)",desc:"قراءة عن حياة الشهيد البطل أحمد منسي وبطولاته في سيناء.",art:'tile',qs:Q_AR2,tile:{sym:"م",z:'',el:"قراءة"},
+  lv:[{sym:"م",z:1,el:"Easy",blurb:"حياة البطل"},{sym:"م",z:2,el:"Medium",blurb:"القيم والمفردات"},{sym:"م",z:3,el:"Hard",blurb:"التحليل والدلالات"}]},
+ {key:"ar3",base:2040,subject:"arabic",unit:"الوحدة الأولى · الدرس الثالث",name:"رسالة إلى المرأة المصرية",desc:"قراءة من كتاب «إلى ابنتي» لنعمات أحمد فؤاد تشيد بالمرأة المصرية.",art:'tile',qs:Q_AR3,tile:{sym:"ر",z:'',el:"قراءة"},
+  lv:[{sym:"ر",z:1,el:"Easy",blurb:"الكاتبة والفكرة"},{sym:"ر",z:2,el:"Medium",blurb:"المفردات والمعاني"},{sym:"ر",z:3,el:"Hard",blurb:"الدلالات والتحليل"}]},
+ {key:"ar4",base:2060,subject:"arabic",unit:"الوحدة الأولى · الدرس الرابع",name:"وجه الوطن",desc:"نص شعري للشاعر فاروق جويدة في حب مصر والاعتزاز بجيشها.",art:'tile',qs:Q_AR4,tile:{sym:"و",z:'',el:"شعر"},
+  lv:[{sym:"و",z:1,el:"Easy",blurb:"الشاعر والفكرة"},{sym:"و",z:2,el:"Medium",blurb:"المعاني والمفردات"},{sym:"و",z:3,el:"Hard",blurb:"الصور والدلالات"}]},
+ {key:"ar5",base:2080,subject:"arabic",unit:"الوحدة الثانية · الدرس الأول",name:"تاريخنا.. أساس لمستقبلنا (المتحف المصري الكبير)",desc:"نص استماع عن المتحف المصري الكبير ورسالته.",art:'tile',qs:Q_AR5,tile:{sym:"ت",z:'',el:"استماع"},
+  lv:[{sym:"ت",z:1,el:"Easy",blurb:"معلومات عن المتحف"},{sym:"ت",z:2,el:"Medium",blurb:"المفردات والمعاني"},{sym:"ت",z:3,el:"Hard",blurb:"الدلالات"}]},
+ {key:"ar6",base:2100,subject:"arabic",unit:"الوحدة الثانية · الدرس الثاني",name:"أشياء صنعت مني كاتبًا",desc:"قراءة من سيرة العقاد الذاتية عن العوامل التي صنعت منه كاتبًا.",art:'tile',qs:Q_AR6,tile:{sym:"ع",z:'',el:"قراءة"},
+  lv:[{sym:"ع",z:1,el:"Easy",blurb:"العقاد وقصته"},{sym:"ع",z:2,el:"Medium",blurb:"المفردات والمعاني"},{sym:"ع",z:3,el:"Hard",blurb:"التحليل والدلالات"}]},
+ {key:"ar7",base:2120,subject:"arabic",unit:"الوحدة الثانية · الدرس الثالث",name:"بطولات مصرية (محمد صلاح، علي فرج، أحمد الجندي)",desc:"قراءة عن أبطال رياضيين مصريين رفعوا اسم مصر عاليًا.",art:'tile',qs:Q_AR7,tile:{sym:"ب",z:'',el:"قراءة"},
+  lv:[{sym:"ب",z:1,el:"Easy",blurb:"أبطال مصر"},{sym:"ب",z:2,el:"Medium",blurb:"المفردات والمعاني"},{sym:"ب",z:3,el:"Hard",blurb:"الدلالات والتحليل"}]},
+ {key:"en1",base:3000,subject:"english",unit:"Unit 1 · Lessons 1-2",name:"Digital Life: Words and Texts",desc:"Vocabulary and ideas from Tarek's blog, Ayman's talk and the hybrid bus.",art:'tile',qs:Q_EN1,tile:{sym:"Aa",z:'',el:"Vocab"},
+  lv:[{sym:"Aa",z:1,el:"Easy",blurb:"Device words"},{sym:"Aa",z:2,el:"Medium",blurb:"Grammar and spelling"},{sym:"Aa",z:3,el:"Hard",blurb:"Word building and ideas"}]},
+ {key:"en2",base:3020,subject:"english",unit:"Unit 1 · Language",name:"Present Simple and Adverbs of Frequency",desc:"Habits, facts, negatives, questions and how often we do things.",art:'tile',qs:Q_EN2,tile:{sym:"PS",z:'',el:"Grammar"},
+  lv:[{sym:"PS",z:1,el:"Easy",blurb:"Basic rules"},{sym:"PS",z:2,el:"Medium",blurb:"Form and questions"},{sym:"PS",z:3,el:"Hard",blurb:"Order and error spotting"}]},
+ {key:"en3",base:3040,subject:"english",unit:"Unit 1 · Lesson 3",name:"Digital Devices",desc:"Computer parts and what Joury uses them for in her email.",art:'tile',qs:Q_EN3,tile:{sym:"PC",z:'',el:"Devices"},
+  lv:[{sym:"PC",z:1,el:"Easy",blurb:"Name the device"},{sym:"PC",z:2,el:"Medium",blurb:"Words and verbs"},{sym:"PC",z:3,el:"Hard",blurb:"Word forms and details"}]},
+ {key:"en4",base:3060,subject:"english",unit:"Unit 1 · Lesson 4",name:"The Magic Classroom: Chapter One",desc:"Characters, events and values from the first challenge.",art:'tile',qs:Q_EN4,tile:{sym:"MC",z:'',el:"Story"},
+  lv:[{sym:"MC",z:1,el:"Easy",blurb:"Who and what"},{sym:"MC",z:2,el:"Medium",blurb:"Words and meanings"},{sym:"MC",z:3,el:"Hard",blurb:"Understanding the story"}]},
+ {key:"en5",base:3080,subject:"english",unit:"Unit 1 · Lesson 5",name:"An Email to a Friend",desc:"Ahmed's email, useful language, dialogs and the parts of an email.",art:'tile',qs:Q_EN5,tile:{sym:"@",z:'',el:"Email"},
+  lv:[{sym:"@",z:1,el:"Easy",blurb:"Words and parts"},{sym:"@",z:2,el:"Medium",blurb:"Language in use"},{sym:"@",z:3,el:"Hard",blurb:"Reading and writing"}]},
+ {key:"en6",base:3100,subject:"english",unit:"Unit 2 · Lessons 1-2",name:"Learning Styles and Study Skills",desc:"Types of learners, study techniques and word building.",art:'tile',qs:Q_EN6,tile:{sym:"LS",z:'',el:"Learning"},
+  lv:[{sym:"LS",z:1,el:"Easy",blurb:"Types of learners"},{sym:"LS",z:2,el:"Medium",blurb:"Words and structures"},{sym:"LS",z:3,el:"Hard",blurb:"Reading and word forms"}]},
+ {key:"en7",base:3120,subject:"english",unit:"Unit 2 · Language",name:"Can/Can't and the Present Continuous",desc:"Ability with can, and actions happening now.",art:'tile',qs:Q_EN7,tile:{sym:"Cc",z:'',el:"Grammar"},
+  lv:[{sym:"Cc",z:1,el:"Easy",blurb:"Basic forms"},{sym:"Cc",z:2,el:"Medium",blurb:"Using the forms"},{sym:"Cc",z:3,el:"Hard",blurb:"Spelling and errors"}]},
+ {key:"en8",base:3140,subject:"english",unit:"Unit 2 · Lessons 3-4",name:"Group Learning and The Power of Unity",desc:"Benefits of learning together and Chapter Two of the Magic Classroom.",art:'tile',qs:Q_EN8,tile:{sym:"GL",z:'',el:"Teamwork"},
+  lv:[{sym:"GL",z:1,el:"Easy",blurb:"Words and story facts"},{sym:"GL",z:2,el:"Medium",blurb:"Word building and grammar"},{sym:"GL",z:3,el:"Hard",blurb:"Reading and inference"}]},
+ {key:"en9",base:3160,subject:"english",unit:"Unit 2 · Lessons 5-6",name:"My Learning Plan and Writing a Paragraph",desc:"The learning plan text, introducing yourself and paragraph parts.",art:'tile',qs:Q_EN9,tile:{sym:"Pp",z:'',el:"Writing"},
+  lv:[{sym:"Pp",z:1,el:"Easy",blurb:"Basics"},{sym:"Pp",z:2,el:"Medium",blurb:"Language and structure"},{sym:"Pp",z:3,el:"Hard",blurb:"Meaning and inference"}]},
+ {key:"en10",base:3180,subject:"english",unit:"Unit 3 · Lessons 1-2",name:"Egyptian Heroes and Role Models",desc:"Dr. Samira Moussa, Ahmed El-Mansy and Noha's role model.",art:'tile',qs:Q_EN10,tile:{sym:"RM",z:'',el:"Heroes"},
+  lv:[{sym:"RM",z:1,el:"Easy",blurb:"Facts and meanings"},{sym:"RM",z:2,el:"Medium",blurb:"Grammar and forms"},{sym:"RM",z:3,el:"Hard",blurb:"Words and reading"}]},
+ {key:"en11",base:3200,subject:"english",unit:"Unit 3 · Language",name:"The Past Simple and Was/Were",desc:"Regular and irregular verbs, negatives, questions and to be.",art:'tile',qs:Q_EN11,tile:{sym:"PT",z:'',el:"Grammar"},
+  lv:[{sym:"PT",z:1,el:"Easy",blurb:"Rules and forms"},{sym:"PT",z:2,el:"Medium",blurb:"Using did, was, were"},{sym:"PT",z:3,el:"Hard",blurb:"Questions and errors"}]},
+ {key:"en12",base:3220,subject:"english",unit:"Unit 3 · Lessons 3-4",name:"Dr. Gamal Hemdan and The Greatest Lessons",desc:"The thinker's biography, word building and the final chapter of the Magic Classroom.",art:'tile',qs:Q_EN12,tile:{sym:"GH",z:'',el:"Thinker"},
+  lv:[{sym:"GH",z:1,el:"Easy",blurb:"Facts from the texts"},{sym:"GH",z:2,el:"Medium",blurb:"Words and past forms"},{sym:"GH",z:3,el:"Hard",blurb:"Word building and inference"}]},
+ {key:"en13",base:3240,subject:"english",unit:"Unit 3 · Lessons 5-6",name:"Dr. Ghoniem and Writing a Biography",desc:"A hero who made a difference, summer holiday dialog and biography parts.",art:'tile',qs:Q_EN13,tile:{sym:"DG",z:'',el:"Biography"},
+  lv:[{sym:"DG",z:1,el:"Easy",blurb:"Basics"},{sym:"DG",z:2,el:"Medium",blurb:"Words and grammar"},{sym:"DG",z:3,el:"Hard",blurb:"Reading and writing"}]},
+ {key:"ma1",base:4000,subject:"math",unit:"Unit 1 · Lesson 1",name:"Proportion",desc:"Equal ratios, cross multiplication, solving proportions and real-life applications.",art:'tile',qs:Q_MA1,tile:{sym:"∝",z:'',el:"Proportion"},
+  lv:[{sym:"∝",z:1,el:"Easy",blurb:"Ratios and cross products"},{sym:"∝",z:2,el:"Medium",blurb:"Solve for unknown x"},{sym:"∝",z:3,el:"Hard",blurb:"Rates and word problems"}]},
+ {key:"ma2",base:4020,subject:"math",unit:"Unit 1 · Lesson 2",name:"Scale Drawings",desc:"Finding the scale of a map or model and using it to get real or drawing lengths.",art:'tile',qs:Q_MA2,tile:{sym:"1:",z:'',el:"Scale"},
+  lv:[{sym:"1:",z:1,el:"Easy",blurb:"Scale meaning and units"},{sym:"1:",z:2,el:"Medium",blurb:"Scale, real and map lengths"},{sym:"1:",z:3,el:"Hard",blurb:"Maps, models and areas"}]},
+ {key:"ma3",base:4040,subject:"math",unit:"Unit 1 · Lesson 3",name:"Proportional Division",desc:"Dividing money, land and other quantities in a given ratio, including profit sharing.",art:'tile',qs:Q_MA3,tile:{sym:"÷",z:'',el:"Division"},
+  lv:[{sym:"÷",z:1,el:"Easy",blurb:"Parts and one part"},{sym:"÷",z:2,el:"Medium",blurb:"Shares, totals, differences"},{sym:"÷",z:3,el:"Hard",blurb:"Profits, inheritance, mixtures"}]},
+ {key:"ma4",base:4060,subject:"math",unit:"Unit 1 · Lesson 4",name:"Applications of Percentage",desc:"Discounts, increases, taxes and finding original prices using percentages.",art:'tile',qs:Q_MA4,tile:{sym:"%",z:'',el:"Percent"},
+  lv:[{sym:"%",z:1,el:"Easy",blurb:"Discount and increase basics"},{sym:"%",z:2,el:"Medium",blurb:"Rates and original prices"},{sym:"%",z:3,el:"Hard",blurb:"Multi-step price problems"}]},
+ {key:"so2",base:5000,subject:"social",unit:"الوحدة الأولى · الدرس الثاني",name:"مظاهر سطح قارة إفريقيا",desc:"نتعرف على الهضاب والجبال والسهول والجزر في القارة.",art:'tile',qs:Q_SO2,tile:{sym:"⛰",z:'',el:"التضاريس"},
+  lv:[{sym:"⛰",z:1,el:"Easy",blurb:"معلومات أساسية عن السطح"},{sym:"⛰",z:2,el:"Medium",blurb:"تصنيف المظاهر والأماكن"},{sym:"⛰",z:3,el:"Hard",blurb:"أسباب ونتائج وتفسير"}]},
+ {key:"so3",base:5020,subject:"social",unit:"الوحدة الأولى · الدرس الثالث",name:"نهر النيل والحضارات القديمة في إفريقيا",desc:"نتعرف على حوض النيل ومنابعه وجهود مصر والحضارات القديمة.",art:'tile',qs:Q_SO3,tile:{sym:"🌊",z:'',el:"النيل"},
+  lv:[{sym:"🌊",z:1,el:"Easy",blurb:"حوض النيل وأسماء"},{sym:"🌊",z:2,el:"Medium",blurb:"منابع وجهود واتفاقيات"},{sym:"🌊",z:3,el:"Hard",blurb:"تفسير الحضارات والنيل"}]},
+ {key:"so4",base:5040,subject:"social",unit:"الوحدة الثانية · الدرس الأول",name:"عصر الدولة القديمة (عصر بناة الأهرام)",desc:"نتعرف على العصر العتيق والدولة القديمة وملوكها وعلاقة مصر بإفريقيا.",art:'tile',qs:Q_SO4,tile:{sym:"🔺",z:'',el:"الأهرام"},
+  lv:[{sym:"🔺",z:1,el:"Easy",blurb:"العصر العتيق وملوك الأهرام"},{sym:"🔺",z:2,el:"Medium",blurb:"تصنيف الملوك والأعمال"},{sym:"🔺",z:3,el:"Hard",blurb:"أسباب ونتائج العصر"}]},
+ {key:"so5",base:5060,subject:"social",unit:"الوحدة الثانية · الدرس الثاني",name:"عصر الدولة الوسطى (عصر الرخاء الاقتصادي)",desc:"نتعرف على ملوك الدولة الوسطى والهكسوس وكفاح المصريين ضدهم.",art:'tile',qs:Q_SO5,tile:{sym:"🏛",z:'',el:"الرخاء"},
+  lv:[{sym:"🏛",z:1,el:"Easy",blurb:"عصر الرخاء والملوك"},{sym:"🏛",z:2,el:"Medium",blurb:"الأعمال والهكسوس"},{sym:"🏛",z:3,el:"Hard",blurb:"أسباب ونتائج وتفسير"}]},
+ {key:"so6",base:5080,subject:"social",unit:"الوحدة الثانية · الدرس الثالث",name:"عصر الدولة الحديثة (عصر المجد الحربي)",desc:"نتعرف على ملوك الدولة الحديثة وإمبراطورية مصر وعلاقتها بإفريقيا.",art:'tile',qs:Q_SO6,tile:{sym:"👑",z:'',el:"المجد"},
+  lv:[{sym:"👑",z:1,el:"Easy",blurb:"الملوك والأحداث الكبرى"},{sym:"👑",z:2,el:"Medium",blurb:"ربط الملوك بأعمالهم"},{sym:"👑",z:3,el:"Hard",blurb:"أسباب ونتائج وتفسير"}]},
+ {key:"so7",base:5100,subject:"social",unit:"الوحدة الثالثة · الدرس الأول",name:"نظم الغابات في إفريقيا (المدارية المطيرة وغابات المتوسط)",desc:"نتعرف على النظام البيئي والغابات المطيرة وغابات المتوسط وأخطارها.",art:'tile',qs:Q_SO7,tile:{sym:"🌴",z:'',el:"الغابات"},
+  lv:[{sym:"🌴",z:1,el:"Easy",blurb:"مفاهيم وأمثلة أساسية"},{sym:"🌴",z:2,el:"Medium",blurb:"تصنيف وخصائص الغابات"},{sym:"🌴",z:3,el:"Hard",blurb:"تفسير وأسباب ونتائج"}]},
+ {key:'atom',base:0,subject:'science',unit:'Unit 1 · Lesson 1',name:'Structure of the Atom',desc:'Matter, atoms, particles, energy levels and isotopes.',art:'atom',qs:Q_ATOM,tile:{sym:'H',z:1,el:'Hydrogen'},
+  lv:[{sym:'H',z:1,el:'Hydrogen',blurb:'Matter, atoms and chemical symbols'},{sym:'C',z:6,el:'Carbon',blurb:'Inside the atom: particles and energy'},{sym:'Ca',z:20,el:'Calcium',blurb:'Calculations, configurations and isotopes'}]},
+ {key:'periodic',base:15,subject:'science',unit:'Unit 1 · Lesson 2',name:'The Periodic Table of Elements',desc:'Mendeleev and Moseley, blocks, groups, periods, valency and trends.',art:'tile',qs:Q_PERIODIC,tile:{sym:'Li',z:3,el:'Lithium'},
+  lv:[{sym:'Li',z:3,el:'Lithium',blurb:'Scientists and the layout of the table'},{sym:'Cl',z:17,el:'Chlorine',blurb:'Blocks, groups and types of elements'},{sym:'Fe',z:26,el:'Iron',blurb:'Locations, atomic numbers and trends'}]},
+ {key:'matter',base:30,subject:'science',unit:'Unit 1 · Lesson 3',name:'Matter and Its Properties',desc:'Mixtures, elements, compounds, molecules and the properties of substances.',art:'tile',qs:Q_MATTER,tile:{sym:'Hg',z:80,el:'Mercury'},
+  lv:[{sym:'O',z:8,el:'Oxygen',blurb:'Mixtures, elements and compounds'},{sym:'Hg',z:80,el:'Mercury',blurb:'Separating and classifying substances'},{sym:'Si',z:14,el:'Silicon',blurb:'Molecules, formulas and uses'}]},
+ {key:'bonds',base:45,subject:'science',unit:'Unit 1 · Lesson 4',name:'Chemical Bonds',desc:'Ionic and covalent bonding, ions, Lewis structures and compound formulas.',art:'tile',qs:Q_BONDS,tile:{sym:'Na',z:11,el:'Sodium'},
+  lv:[{sym:'He',z:2,el:'Helium',blurb:'Stable atoms and the two types of bonds'},{sym:'Na',z:11,el:'Sodium',blurb:'Covalent bonds and compound properties'},{sym:'Cl',z:17,el:'Chlorine',blurb:'Ions, charges and formulas'}]},
+ {key:'electric',base:60,subject:'science',unit:'Unit 2 · Lesson 1',name:'Electric Forces',desc:'Static electricity, conductors, the electroscope and electric fields.',art:'tile',qs:Q_ELECTRIC,tile:{sym:'e⁻',z:1,el:'Electron'},
+  lv:[{sym:'e⁻',z:1,el:'Electron',blurb:'Static charge and conductors'},{sym:'Q',z:2,el:'Charge',blurb:'Devices, force lines and particles'},{sym:'E',z:3,el:'Field',blurb:'Series, coating and field lines'}]}
+];
+var SUBJECTS=[
+ {key:'arabic',en:'Arabic',sym:'Ar',z:'A'},
+ {key:'english',en:'English',sym:'En',z:'E'},
+ {key:'science',en:'Science',sym:'Sc',z:'S'},
+ {key:'math',en:'Math',sym:'∑',z:'M'},
+ {key:'social',en:'Social',sym:'So',z:'D'}
+];
+function subjByKey(k){for(var i=0;i<SUBJECTS.length;i++){if(SUBJECTS[i].key===k)return SUBJECTS[i]}return SUBJECTS[1]}
+var BUILTIN=LESSONS.slice();
+BUILTIN.forEach(function(L){L.qs.forEach(function(q,i){q.ls=L.key;q.id=L.base+i})});
+var REMOTE={lessons:[]};
+var LESSON_KEYS=[],ALLQ=[],QBYID={},QUESTIONS=ALLQ;
+function regen(){
+  var map={},arr=[];
+  BUILTIN.forEach(function(L){map[L.key]=L;arr.push(L.key)});
+  REMOTE.lessons.forEach(function(L){if(!map[L.key])arr.push(L.key);map[L.key]=L});
+  var base=arr.map(function(k){return map[k]});
+  var qs=[];base.forEach(function(L){L.qs.forEach(function(q){q.ls=L.key;q.sj=L.subject;qs.push(q)})});
+  var list=base.slice();
+  SUBJECTS.forEach(function(S0){
+    var n=base.filter(function(L){return L.subject===S0.key}).length;
+    if(n>=2)list.push({key:'mix-'+S0.key,mix:true,subject:S0.key,unit:'All '+S0.en+' lessons',name:'All '+S0.en+' Lessons Mix',desc:'Questions from every '+S0.en+' lesson at once.',art:'tile',qs:[],tile:{sym:'★',z:'∞',el:'Mix'},
+      lv:[{sym:'★',z:1,el:'Mix',blurb:'Easy questions from every lesson'},{sym:'★',z:2,el:'Mix',blurb:'Medium questions from every lesson'},{sym:'★',z:3,el:'Mix',blurb:'Hard questions from every lesson'}]});
+  });
+  LESSONS=list;
+  LESSON_KEYS=list.map(function(L){return L.key});
+  ALLQ=qs;QUESTIONS=qs;QBYID={};qs.forEach(function(q){QBYID[q.id]=q});
+}
+regen();
+function lessonByKey(k){for(var i=0;i<LESSONS.length;i++){if(LESSONS[i].key===k)return LESSONS[i]}return LESSONS[0]}
+function poolFor(k){if(k==='*all')return ALLQ.slice();if(k.indexOf('s:')===0)return ALLQ.filter(function(q){return q.sj===k.slice(2)});var L=lessonByKey(k);return L.mix?ALLQ.filter(function(q){return q.sj===L.subject}):ALLQ.filter(function(q){return q.ls===k})}
+function poolIds(k){return poolFor(k).map(function(q){return q.id})}
+var SUBJ_CUR='science';
+var CUR='atom',BL='atom';
+
+var ICON_OK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var ICON_NO='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+var STAR_PTS='12,2 15,9 22,9.5 16.5,14.5 18.5,22 12,18 5.5,22 7.5,14.5 2,9.5 9,9';
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function fmt(n){return Number(n).toLocaleString('en-US')}
+function tileHTML(L,cls){
+  var len=String(L.sym).length,k=len<=2?1:len===3?0.72:len===4?0.58:0.5;
+  return '<div class="tile '+(cls||'')+'" style="--lv:var(--l'+L.n+');--k:'+k+'"><span class="z">'+esc(L.z)+'</span><span class="sym">'+esc(L.sym)+'</span><span class="nm">'+esc(L.el)+'</span></div>';
+}
+function starsSVG(n,size){
+  var out='';
+  for(var i=0;i<3;i++){
+    var on=i<n;
+    out+='<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true"><polygon points="'+STAR_PTS+'" fill="'+(on?'var(--gold)':'none')+'" stroke="'+(on?'var(--gold)':'var(--line)')+'" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  }
+  return out;
+}
+function starCount(ok){return ok>=5?3:ok>=3?2:ok>=1?1:0}
+
+var app=$('app');
+var SCREENS=['s-home','s-subject','s-start','s-quiz','s-level','s-final','s-admin'];
+function show(id){
+  SCREENS.forEach(function(s){$(s).hidden=(s!==id)});
+  if(id==='s-start'){app.removeAttribute('data-lv')}
+  if(id==='s-home'||id==='s-subject'){refreshRemote();renderScopePods()}
+  window.scrollTo(0,0);
+}
+
+var S=null;
+
+/* ---------- Helpers: storage, sound, toast, confetti ---------- */
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function cleanName(s){return String(s||'').replace(/\s+/g,' ').trim().slice(0,20)}
+function ago(ts){
+  if(!ts)return '–';
+  var s=Math.round((Date.now()-ts)/1000);
+  if(s<60)return 'just now';
+  var m=Math.round(s/60);if(m<60)return m+' min ago';
+  var h=Math.round(m/60);if(h<24)return h+' h ago';
+  return Math.round(h/24)+' d ago';
+}
+
+var NAME_KEY='atomquest-name',MUTE_KEY='atomquest-mute';
+var AC=null,MUTED=lsGet(MUTE_KEY)==='1';
+function initAudio(){
+  if(MUTED)return;
+  try{
+    if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}
+    if(AC&&AC.state==='suspended')AC.resume();
+  }catch(e){AC=null}
+}
+function tone(f,at,d,type,vol){
+  var o=AC.createOscillator(),g=AC.createGain();
+  o.type=type||'sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,at);
+  g.gain.exponentialRampToValueAtTime(vol||0.12,at+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,at+d);
+  o.connect(g);g.connect(AC.destination);o.start(at);o.stop(at+d+0.03);
+}
+function sfx(k){
+  if(MUTED||!AC)return;
+  try{
+    var n=AC.currentTime;
+    if(k==='ok'){tone(660,n,0.12);tone(880,n+0.1,0.18)}
+    else if(k==='no'){tone(240,n,0.22,'sawtooth');tone(180,n+0.14,0.26,'sawtooth')}
+    else if(k==='win'){[523,659,784,1047].forEach(function(f,i){tone(f,n+i*0.12,0.22)})}
+  }catch(e){}
+}
+function soundLabel(){$('btn-sound').textContent='Sound: '+(MUTED?'off':'on')}
+
+var toastT=null;
+function toast(msg){
+  var t=$('toast');t.textContent=msg;t.hidden=false;
+  clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},6000);
+}
+function confetti(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var c=$('confetti'),x=c.getContext('2d');
+  c.width=window.innerWidth;c.height=window.innerHeight;c.hidden=false;
+  var cols=['#E8A400','#E0245E','#2F5BEA','#0B8794','#17824C'],ps=[],i;
+  for(i=0;i<90;i++)ps.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*0.4,vx:(Math.random()-0.5)*3,vy:2+Math.random()*4,s:6+Math.random()*6,r:Math.random()*6,vr:(Math.random()-0.5)*0.3,c:cols[i%5]});
+  var t0=performance.now();
+  (function f(t){
+    x.clearRect(0,0,c.width,c.height);
+    ps.forEach(function(p){
+      p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*0.6);x.restore();
+    });
+    if(t-t0<2800)requestAnimationFrame(f);else{x.clearRect(0,0,c.width,c.height);c.hidden=true}
+  })(t0);
+}
+
+/* ---------- Shared class board (db) ---------- */
+var DB=null,DL=null,UID=null,REF=null,COL=null;
+var CAN_WRITE=false,IS_ADMIN=false,IS_OWNER=false;
+var BOARD_STATE='connecting'; /* connecting | live | off */
+var OFF_MSG='';
+var board=[],liveBoard=[],codeRows=[],mine=null,mineLoaded=false;
+var dirty=false,flushing=false,writeFailed=false,pendingDel=null,pendingReset=false,delT=null;
+
+var BADGES={
+  perfect:{n:'Perfect run',d:'15 out of 15 correct'},
+  sweep:{n:'Level sweep',d:'5 out of 5 in one level'},
+  streak5:{n:'On fire',d:'5 right answers in a row'},
+  streak10:{n:'Unstoppable',d:'10 right answers in a row'},
+  speed:{n:'Lightning',d:'3 right answers in the first fifth of the time'},
+  pure:{n:'No help needed',d:'12 or more correct with no lifelines'},
+  comeback:{n:'Comeback',d:'4 or more in a level after 2 or fewer in the one before'}
+};
+
+function cmpRows(a,b){
+  return (b.bestCorrect||0)-(a.bestCorrect||0)||(b.best||0)-(a.best||0)||(a.bestAt||0)-(b.bestAt||0);
+}
+function boardRows(){
+  return board.filter(function(r){return (r.finished||0)>0&&r.bestCorrect!=null}).sort(cmpRows);
+}
+function myRank(){
+  var rows=boardRows();
+  for(var i=0;i<rows.length;i++){if(rows[i].id===meKey())return i+1}
+  return 0;
+}
+function cloneRow(r){var o=JSON.parse(JSON.stringify(r));delete o.id;return o}
+function scoreText(r){return (r.bestCorrect||0)+'/15 · '+fmt(r.best||0)+' pts'}
+
+function boardOff(msg){BOARD_STATE='off';OFF_MSG=msg;renderAll()}
+
+function initDb(){
+  if(!window.claude||!window.claude.use){boardOff('The class podium is not available here. You can still play.');return}
+  var t=setTimeout(function(){
+    if(BOARD_STATE==='connecting')boardOff('Could not reach the class podium. You can still play.');
+  },10000);
+  Promise.all([window.claude.use('db'),window.claude.use('user'),window.claude.use('downloads')]).then(function(r){
+    DB=r[0];DL=r[2];var U=r[1];
+    if(!DB||!U){clearTimeout(t);boardOff('The class podium opens once your teacher shares the game with you. You can still play.');return}
+    return Promise.all([U.id(),U.canEdit(),U.isOwner(),U.can('data.write')]).then(function(x){
+      UID=x[0];IS_ADMIN=!!x[1];IS_OWNER=!!x[2];
+      CAN_WRITE=!!UID&&x[3]!==false;
+      if(IS_ADMIN){$('btn-admin').hidden=false}
+      COL=DB.collection('scores');
+      if(UID)REF=COL.doc(UID);
+      COL.onSnapshot(function(snap){
+        clearTimeout(t);
+        liveBoard=snap.docs.map(function(d){var o=JSON.parse(JSON.stringify(d.data()));o.id=d.id;return o});
+        rebuildBoard();
+        if(!mineLoaded&&!snap.metadata.fromCache){
+          var m=liveBoard.filter(function(q){return q.id===UID})[0];
+          mine=m?cloneRow(m):null;mineLoaded=true;
+        }
+        BOARD_STATE='live';
+        renderAll();
+      },function(){clearTimeout(t);boardOff('The class podium is not available right now. You can still play.')});
+    });
+  }).catch(function(){clearTimeout(t);boardOff('The class podium is not available right now. You can still play.')});
+}
+
+function persist(){
+  if(!REF||!CAN_WRITE||!mineLoaded||!mine)return;
+  dirty=true;if(flushing)return;flushing=true;
+  (function loop(){
+    if(!dirty){flushing=false;return}
+    dirty=false;
+    REF.set(JSON.parse(JSON.stringify(mine))).then(function(){writeFailed=false;loop()},function(e){
+      flushing=false;writeFailed=true;
+      if(e&&e.code==='invalid_argument')CAN_WRITE=false;
+      renderNote();
+    });
+  })();
+}
+function canSave(){return !!(CUR==='atom'&&REF&&CAN_WRITE&&mineLoaded&&S&&!S.practice)}
+
+function progress(kind){
+  if(!canSave())return;
+  if(!mine)mine={};
+  mine.name=S.name;mine.lastAt=Date.now();
+  if(kind==='start'){
+    mine.status='playing';mine.answered=0;mine.liveScore=0;mine.liveCorrect=0;mine.plays=(mine.plays||0)+1;
+  }else if(kind==='answer'){
+    var last=S.res[S.res.length-1],k=String(last.Q.id);
+    mine.status='playing';mine.answered=S.res.length;mine.liveScore=S.score;
+    mine.liveCorrect=S.lvOk[0]+S.lvOk[1]+S.lvOk[2];
+    mine.totalAnswered=(mine.totalAnswered||0)+1;
+    mine.qs=mine.qs||{};
+    var q=mine.qs[k]||[0,0];q=[q[0]+1,q[1]+(last.ok?0:1)];mine.qs[k]=q;
+  }
+  persist();
+}
+
+function guardStart(go){
+  var prac=$('practice').checked,name=cleanName($('pname').value),err=$('name-err');
+  err.hidden=true;
+  if(!prac&&!name){
+    err.textContent='Go back to the home screen and type your name first.';
+    err.hidden=false;return;
+  }
+  if(name)lsSet(NAME_KEY,name);
+  initAudio();
+  if(prac||!REF||!CAN_WRITE||mineLoaded){go();return}
+  var done=false;
+  function fin(){if(!done){done=true;go()}}
+  REF.get().then(function(s){
+    if(!mineLoaded){mine=s.exists?cloneRow(s.data()):null;mineLoaded=true}
+    fin();
+  },fin);
+  setTimeout(fin,4000);
+}
+
+/* lifelines */
+function updateLifes(){
+  if(!S)return;
+  var f=$('life-f'),t=$('life-t');
+  f.textContent='50:50 ×'+S.life.f;
+  t.textContent='+10 s ×'+S.life.t;
+  f.disabled=S.locked||S.life.f<1;
+  t.disabled=S.locked||S.life.t<1;
+  t.hidden=S.practice;
+}
+function useFifty(){
+  if(S.locked||S.life.f<1)return;
+  S.life.f--;S.used++;S.usedQ=true;
+  var btns=$('q-opts').children,wrong=[],i;
+  for(i=0;i<S.cur.opts.length;i++){if(!S.cur.opts[i].c)wrong.push(i)}
+  shuffle(wrong).slice(0,2).forEach(function(j){
+    S.cur.opts[j].gone=true;btns[j].disabled=true;btns[j].classList.add('dim');
+  });
+  updateLifes();
+}
+function useTime(){
+  if(S.locked||S.practice||S.life.t<1)return;
+  S.life.t--;S.used++;S.usedQ=true;S.limit+=10000;tick();updateLifes();
+}
+
+/* badges + finish */
+function computeBadges(total){
+  var out=[];
+  if(total===15)out.push('perfect');
+  if(S.lvOk.some(function(x){return x===5}))out.push('sweep');
+  if(S.bestStreak>=5)out.push('streak5');
+  if(S.bestStreak>=10)out.push('streak10');
+  if(S.fast>=3)out.push('speed');
+  if(total>=12&&S.used===0)out.push('pure');
+  if((S.lvOk[1]>=4&&S.lvOk[0]<=2)||(S.lvOk[2]>=4&&S.lvOk[1]<=2))out.push('comeback');
+  return out;
+}
+function ordinal(n){return n===1?'1st':n===2?'2nd':n===3?'3rd':n+'th'}
+
+function finishRun(total){
+  var ids=computeBadges(total);
+  S.badges=ids;
+  $('f-badges-card').hidden=!ids.length;
+  $('f-badges').innerHTML=ids.map(function(id){return '<div class="badge"><b>'+esc(BADGES[id].n)+'</b><span>'+esc(BADGES[id].d)+'</span></div>'}).join('');
+  var note=$('f-save');note.hidden=true;
+  var podium=false;
+  if(S.practice){
+    note.textContent='Practice runs are not saved to the podium.';note.hidden=false;
+  }else if(!canSave()){
+    note.hidden=true;
+  }else{
+    if(!mine)mine={};
+    var before=boardRows(),oldRank=myRank();
+    mine.name=S.name;mine.status='done';mine.answered=15;mine.lastAt=Date.now();
+    mine.finished=(mine.finished||0)+1;
+    mine.lastScore=S.score;mine.lastCorrect=total;mine.lastStreak=S.bestStreak;mine.lastLevels=S.lvOk.slice();
+    var better=mine.bestCorrect==null||total>mine.bestCorrect||(total===mine.bestCorrect&&S.score>(mine.best||0));
+    if(better){mine.bestCorrect=total;mine.best=S.score;mine.bestStreak=S.bestStreak;mine.bestAt=Date.now()}
+    var bs=(mine.badges||[]).slice();
+    ids.forEach(function(id){if(bs.indexOf(id)<0)bs.push(id)});
+    mine.badges=bs;
+    /* where would this run put me? */
+    var rows=before.filter(function(r){return r.id!==UID});
+    rows.push({id:UID,name:S.name,bestCorrect:mine.bestCorrect,best:mine.best,bestAt:mine.bestAt});
+    rows.sort(cmpRows);
+    var nr=0;for(var i=0;i<rows.length;i++){if(rows[i].id===UID){nr=i+1;break}}
+    if(better&&nr&&nr<=3&&(!oldRank||nr<oldRank)){
+      podium=true;
+      var beaten=before[nr-1];
+      toast(beaten&&beaten.id!==UID?('You took '+ordinal(nr)+' place from '+beaten.name+'!'):('You are on the podium in '+ordinal(nr)+' place!'));
+    }
+    persist();
+  }
+  var cc=$('f-code-card');
+  if(!S.practice){var code=makeCode(total);sendToForm(code);MY_CODES.push(code);buildCodeRows();cc.hidden=true;$('f-code').value=code;}else{cc.hidden=true}
+  if(podium||total===15){confetti();sfx('win')}
+  renderFinalBoard();
+}
+
+/* ---------- Rendering the board ---------- */
+function renderPodium(el,teacher,rowsIn){
+  var rows=rowsIn||boardRows(),order=[2,1,3],html='';
+  order.forEach(function(rk){
+    var r=rows[rk-1];
+    html+='<div class="slot r'+rk+(r?'':' empty')+'">'+(r&&r.id===meKey()?'<span class="you">YOU</span>':'')+'<div class="who"></div><div class="sc"></div><div class="ped">'+rk+'</div></div>';
+  });
+  el.innerHTML=html;
+  order.forEach(function(rk,i){
+    var r=rows[rk-1],s=el.children[i];
+    var who=s.querySelector('.who'),sc=s.querySelector('.sc');
+    if(r){who.textContent=r.name||'Player';sc.textContent=scoreText(r)}
+    else{who.textContent='Open spot';sc.textContent=teacher?'':(BOARD_STATE==='live'?'Could be you':'')}
+  });
+}
+function mineText(){
+  if(BOARD_STATE!=='live'&&SHEET_STATE!=='ok')return '';
+  var rows=boardRows(),rk=myRank();
+  if(!rows.length)return 'Nobody has finished yet. The gold spot is open.';
+  if(rk===1)return 'You hold 1st place. Defend it.';
+  if(rk>1){
+    var t=rows[rk-2];
+    return 'You are '+ordinal(rk)+' of '+rows.length+'. To move up, beat '+scoreText(t)+'.';
+  }
+  if(rows.length<3)return 'There is still a free podium spot. Finish a run to claim it.';
+  return 'To reach the podium, beat '+scoreText(rows[2])+'.';
+}
+function renderNote(){
+  var n=$('b-note'),msg='';
+  if(BOARD_STATE==='off'&&SHEET_STATE!=='ok')msg=SHEET_STATE==='fail'?'The class podium could not be loaded ('+SHEET_ERR+'). Check your internet and try again.':OFF_MSG;
+  else if(BOARD_STATE==='live'&&!CAN_WRITE)msg='You can see the podium, but this account cannot save scores. Ask your teacher to share the game with you as a Contributor.';
+  else if(writeFailed)msg='Your last score could not be saved. Check your connection and try again.';
+  n.textContent=msg;n.hidden=!msg;
+}
+function renderLive(){
+  var n=board.filter(function(r){return r.id!==UID&&r.status==='playing'&&Date.now()-(r.lastAt||0)<150000}).length;
+  var el=$('b-live');
+  el.hidden=!n;
+  if(n)$('b-live-t').textContent=n+(n===1?' classmate':' classmates')+' playing now';
+}
+function renderFinalBoard(){
+  renderPodium($('f-pod'));
+  $('f-rankline').textContent=mineText();
+}
+function renderAll(){
+  var noBoard=false;
+  $('board').hidden=noBoard;
+  $('f-board').hidden=noBoard;
+  renderPodium($('b-pod'));
+  $('b-mine').textContent=mineText();
+  renderNote();renderLive();
+  if(!$('s-final').hidden)renderFinalBoard();
+  if(!$('s-admin').hidden)renderAdmin();
+  renderScopePods();
+}
+
+/* ---------- Result codes (works without any account or server) ---------- */
+var CODE_KEY='atomquest-codes-v1',CODES=[];
+var SHEET_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vR3kIXB30llM0Tg5SUBu9DFaYBHEIIi9qwC-bFygnD0yAvak1_SBGAZiKg9FSTtaO5zxPUp5yEvyhsl/pub?gid=907530517&single=true&output=csv';
+var SHEET_STATE='idle',SHEET_ERR='',SHEET_CODES=[],MY_CODES=[];
+setInterval(function(){try{renderScopePods()}catch(e){}},60000);
+setInterval(function(){var w=$('net-warn');if(w)w.hidden=SHEET_STATE!=='fail'},2000);
+function allCodes(){
+  var seen={},out=[];
+  CODES.concat(SHEET_CODES,MY_CODES).forEach(function(c){if(!seen[c]){seen[c]=1;out.push(c)}});
+  return out;
+}
+var SHEET_ID='1RACVdFQ3Ro0di_dH3tgmrdwe5HUHJGEV6Qf_cV5Vlds',SHEET_GID='907530517';
+function sheetJsonp(tab){
+  return new Promise(function(res,rej){
+    var cb='aqcb'+Date.now()+Math.floor(Math.random()*1000),sc=document.createElement('script'),t;
+    function end(){clearTimeout(t);try{delete window[cb]}catch(e){window[cb]=undefined}if(sc.parentNode)sc.parentNode.removeChild(sc)}
+    window[cb]=function(d){
+      end();
+      if(d&&d.status==='ok')res(tab?d:JSON.stringify(d));
+      else rej(new Error('sheet says '+((d&&d.errors&&d.errors[0]&&d.errors[0].reason)||'error')));
+    };
+    sc.onerror=function(){end();rej(new Error('sheet not reachable'))};
+    t=setTimeout(function(){end();rej(new Error('timeout'))},12000);
+    sc.src='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?'+'gid='+(tab?({Lessons:'2005776871',Questions:'1304389613'}[tab]||SHEET_GID):SHEET_GID)+'&tqx=out:json;responseHandler:'+cb;
+    document.head.appendChild(sc);
+  });
+}
+function sheetCsv(){
+  return fetch(SHEET_URL).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()});
+}
+function fetchSheet(){
+  if(document.hidden&&SHEET_STATE==='ok')return;
+  var e1='';
+  sheetJsonp().catch(function(e){e1=e.message;return sheetCsv()}).then(function(t){
+    SHEET_CODES=String(t).match(/AQ[01RH]\.[A-Za-z0-9_-]+\.[A-Za-z0-9]+/g)||[];
+    SHEET_STATE='ok';buildCodeRows();renderAll();
+  }).catch(function(e){
+    SHEET_ERR=(e1?e1+'; ':'')+String(e&&e.message||e);
+    if(SHEET_STATE!=='ok')SHEET_STATE='fail';renderAll();
+  });
+}
+function startSheet(){fetchSheet();setInterval(fetchSheet,30000)}
+function meKey(){return UID||('code:'+cleanName($('pname').value||lsGet(NAME_KEY)||'').toLowerCase())}
+function b64(str){return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64(b){
+  b=b.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+  return decodeURIComponent(escape(atob(b)));
+}
+function chk(str){
+  var h=5381;str='aq1|'+str;
+  for(var i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))|0;
+  return (h>>>0).toString(36);
+}
+function makeCode(total){
+  var w=[];S.res.forEach(function(r){if(!r.ok)w.push(r.Q.id)});
+  var p={n:S.name,s:S.score,c:total,k:S.bestStreak,l:S.lvOk.slice(),m:0,g:CUR,w:w,t:Date.now()};
+  if(lessonByKey(CUR).mix)p.q=S.res.map(function(r){return r.Q.id});
+  var b=b64(JSON.stringify(p));
+  return 'AQ1.'+b+'.'+chk(b);
+}
+var FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSfOsN8ON3EfGK1E7Uw2C5He04Su7hYklQS9qmv9LGkWaAxLVQ/formResponse',FORM_ENTRY='entry.496290279';
+function sendToForm(value){
+  try{
+    var n='aqf'+Date.now()+Math.floor(Math.random()*1000);
+    var f=document.createElement('iframe');f.name=n;f.hidden=true;f.setAttribute('aria-hidden','true');f.tabIndex=-1;
+    var form=document.createElement('form');form.method='POST';form.action=FORM_URL;form.target=n;form.hidden=true;
+    var i=document.createElement('input');i.type='hidden';i.name=FORM_ENTRY;i.value=value;form.appendChild(i);
+    document.body.appendChild(f);document.body.appendChild(form);form.submit();
+    setTimeout(function(){if(f.parentNode)f.parentNode.removeChild(f);if(form.parentNode)form.parentNode.removeChild(form)},20000);
+  }catch(e){}
+}
+function makeJoin(){var b=b64(JSON.stringify({n:S.name,g:CUR,t:Date.now()}));return 'AQ0.'+b+'.'+chk(b)}
+function parseJoin(code){
+  try{
+    var parts=code.split('.');
+    if(parts.length!==3||parts[0]!=='AQ0'||chk(parts[1])!==parts[2])return null;
+    var p=JSON.parse(unb64(parts[1]));
+    return (typeof p.n==='string'&&p.n.length>0&&p.n.length<=20&&typeof p.t==='number')?p:null;
+  }catch(e){return null}
+}
+function makeReset(scope){var b=b64(JSON.stringify({t:Date.now(),g:scope||'*'}));return 'AQR.'+b+'.'+chk(b)}
+function parseReset(code){
+  try{
+    var parts=code.split('.');
+    if(parts.length!==3||parts[0]!=='AQR'||chk(parts[1])!==parts[2])return null;
+    var p=JSON.parse(unb64(parts[1]));
+    return (typeof p.t==='number'&&(p.g===undefined||p.g==='*'||LESSON_KEYS.indexOf(p.g)>=0||(typeof p.g==='string'&&p.g.indexOf('s:')===0&&SUBJECTS.some(function(s){return 's:'+s.key===p.g}))))?p:null;
+  }catch(e){return null}
+}
+function makeHide(name,scope){var b=b64(JSON.stringify({n:String(name||'').trim(),g:scope||'*',t:Date.now()}));return 'AQH.'+b+'.'+chk(b)}
+function parseHide(code){
+  try{
+    var parts=code.split('.');
+    if(parts.length!==3||parts[0]!=='AQH'||chk(parts[1])!==parts[2])return null;
+    var p=JSON.parse(unb64(parts[1]));
+    return (typeof p.n==='string'&&p.n.length>0&&p.n.length<=20&&typeof p.t==='number'&&(p.g===undefined||p.g==='*'||LESSON_KEYS.indexOf(p.g)>=0||(typeof p.g==='string'&&p.g.indexOf('s:')===0&&SUBJECTS.some(function(s){return 's:'+s.key===p.g}))))?p:null;
+  }catch(e){return null}
+}
+function validIds(a){return Array.isArray(a)&&a.length<=15&&a.every(function(x){return Number.isInteger(x)&&x>=0&&x<100000})}
+function parseCode(code){
+  try{
+    var parts=code.split('.');
+    if(parts.length!==3||parts[0]!=='AQ1'||chk(parts[1])!==parts[2])return null;
+    var p=JSON.parse(unb64(parts[1]));
+    var ok=typeof p.n==='string'&&p.n.length>0&&p.n.length<=20&&
+      Number.isInteger(p.s)&&p.s>=0&&p.s<=99999&&Number.isInteger(p.c)&&p.c>=0&&p.c<=15&&
+      Array.isArray(p.l)&&p.l.length===3&&p.l.every(function(x){return Number.isInteger(x)&&x>=0&&x<=5})&&
+      Number.isInteger(p.m)&&p.m>=0&&p.m<32768&&typeof p.t==='number'&&Number.isInteger(p.k)&&p.k>=0&&p.k<=15&&
+      (p.g===undefined||LESSON_KEYS.indexOf(p.g)>=0)&&(p.w===undefined||validIds(p.w))&&(p.q===undefined||validIds(p.q));
+    return ok?p:null;
+  }catch(e){return null}
+}
+function loadCodes(){
+  try{var a=JSON.parse(lsGet(CODE_KEY)||'[]');CODES=Array.isArray(a)?a.filter(function(x){return typeof x==='string'}):[]}catch(e){CODES=[]}
+  buildCodeRows();
+}
+function saveCodes(){lsSet(CODE_KEY,JSON.stringify(CODES))}
+function lessonOfCode(c){
+  try{var p=JSON.parse(unb64(c.split('.')[1]));return p.g||'atom'}catch(e){return 'atom'}
+}
+function bitsOf(m){var o=[];for(var i=0;i<15;i++){if((m>>i)&1)o.push(i)}return o}
+function subjectOf(g){for(var i=0;i<LESSONS.length;i++){if(LESSONS[i].key===g)return LESSONS[i].subject}return 'science'}
+function covers(scope,g){
+  if(scope==='*'||scope==='*all'||scope==='*week')return true;
+  if(scope.indexOf('s:')===0)return subjectOf(g)===scope.slice(2);
+  return scope===g;
+}
+function scopeName(s){
+  if(s==='*'||s==='*all')return 'all subjects';
+  if(s==='*week')return 'this week';
+  if(s.indexOf('s:')===0)return subjByKey(s.slice(2)).en;
+  return lessonByKey(s).name;
+}
+function weekStart(){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+1)%7));return d.getTime()}
+function weekLeft(){var ms=weekStart()+7*864e5-Date.now(),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d>0?d+'d '+h+'h':h+'h '+m+'m'}
+function computeRows(scope){
+  var by={},resets=[],hides=[];
+  allCodes().forEach(function(c){
+    if(c.indexOf('AQR.')===0){var r=parseReset(c);if(r)resets.push(r)}
+    else if(c.indexOf('AQH.')===0){var h=parseHide(c);if(h)hides.push(h)}
+  });
+  function resetAtFor(g){var m=0;resets.forEach(function(r){if((!r.g||covers(r.g,g))&&r.t>m)m=r.t});return m}
+  function hideAtFor(n,g){var m=0,nk=String(n||'').toLowerCase();hides.forEach(function(h){if(h.n.toLowerCase()===nk&&(!h.g||covers(h.g,g))&&h.t>m)m=h.t});return m}
+  function grp(n){
+    var key=n.toLowerCase();
+    return by[key]||(by[key]={id:'code:'+key,name:n,finished:0,status:'done',totalAnswered:0,qs:{},runs:[],subjs:{}});
+  }
+  function sj(g,gg){var k=subjectOf(gg);return g.subjs[k]||(g.subjs[k]={p:0,f:0})}
+  allCodes().forEach(function(c){
+    if(c.indexOf('AQR.')===0||c.indexOf('AQH.')===0)return;
+    if(c.indexOf('AQ0.')===0){
+      var j=parseJoin(c),jg=j&&(j.g||'atom');
+      if(!j||!covers(scope,jg)||j.t<=resetAtFor(jg)||j.t<=hideAtFor(j.n,jg)||(scope==='*week'&&j.t<weekStart()))return;
+      var g0=grp(j.n);g0.plays=(g0.plays||0)+1;g0.lastAt=Math.max(g0.lastAt||0,j.t);sj(g0,jg).p++;
+      return;
+    }
+    var p=parseCode(c),pg=p&&(p.g||'atom');
+    if(!p||!covers(scope,pg)||p.t<=resetAtFor(pg)||p.t<=hideAtFor(p.n,pg)||(scope==='*week'&&p.t<weekStart()))return;
+    var g=grp(p.n);
+    g.finished++;g.totalAnswered+=15;g.name=p.n;g.runs.push(p);sj(g,pg).f++;
+    var wr={};(p.w||bitsOf(p.m)).forEach(function(id){wr[id]=1});
+    (p.q||poolIds(pg)).forEach(function(id){
+      var q=g.qs[id]||[0,0];g.qs[id]=[q[0]+1,q[1]+(wr[id]?1:0)];
+    });
+  });
+  return Object.keys(by).map(function(k){
+    var g=by[k];
+    if(g.runs.length){
+      var best=g.runs.slice().sort(function(a,b){return b.c-a.c||b.s-a.s||a.t-b.t})[0];
+      var last=g.runs.slice().sort(function(a,b){return b.t-a.t})[0];
+      g.bestCorrect=best.c;g.best=best.s;g.bestAt=best.t;g.bestStreak=best.k;
+      g.lastCorrect=last.c;g.lastScore=last.s;g.lastAt=Math.max(g.lastAt||0,last.t);
+    }else{g.status='joined'}
+    delete g.runs;return g;
+  });
+}
+function buildCodeRows(){codeRows=computeRows(BL);rebuildBoard()}
+function scopeRows(scope){
+  return computeRows(scope).filter(function(r){return (r.finished||0)>0&&r.bestCorrect!=null}).sort(cmpRows);
+}
+function renderScopePods(){
+  if(!$('s-home').hidden){renderPodium($('hm-pod'),false,scopeRows('*all'));renderPodium($('hm-wpod'),false,scopeRows('*week'));$('hm-wleft').textContent='Resets in '+weekLeft()}
+  if(!$('s-subject').hidden)renderPodium($('sj-pod'),false,scopeRows('s:'+SUBJ_CUR));
+}
+function rebuildBoard(){board=(BL==='atom'?liveBoard:[]).concat(codeRows).concat(DEMO?demoRows():[])}
+function addCodesFromText(text){
+  var found=String(text).match(/AQ[01RH]\.[A-Za-z0-9_-]+\.[A-Za-z0-9]+/g)||[];
+  var added=0,bad=0,dup=0;
+  found.forEach(function(c){
+    var okc=c.indexOf('AQ0.')===0?parseJoin(c):c.indexOf('AQR.')===0?parseReset(c):c.indexOf('AQH.')===0?parseHide(c):parseCode(c);
+    if(!okc){bad++;return}
+    if(CODES.indexOf(c)>=0){dup++;return}
+    CODES.push(c);added++;
+  });
+  saveCodes();buildCodeRows();
+  var msg=added+' result'+(added===1?'':'s')+' added.';
+  if(dup)msg+=' '+dup+' already added.';
+  if(bad)msg+=' '+bad+' could not be read. Ask that student to send the code again.';
+  if(!found.length)msg='No result codes found in what you pasted.';
+  var n=$('adm-codes-msg');n.textContent=msg;n.hidden=false;
+  renderAll();
+}
+var DEMO=false;
+function demoRows(){
+  var now=Date.now();
+  function r(n,c,s,runs,mins,qs){return {id:'demo:'+n,name:n,finished:runs,status:'done',totalAnswered:runs*15,bestCorrect:c,best:s,bestAt:now-mins*60000,bestStreak:Math.min(c,8),lastCorrect:c,lastScore:s,lastAt:now-mins*60000,qs:qs}}
+  var P=poolIds(BL),qs={};qs[P[8]]=[5,3];qs[P[11]]=[5,2];qs[P[2]]=[5,1];
+  return [r('Anas',15,3120,2,4,qs),r('Ahmed',14,2890,1,12,qs),r('Mona',13,2500,1,25,qs),r('Omar',11,2100,3,60,qs),r('Sara',9,1700,1,180,qs)];
+}
+function toggleDemo(){
+  DEMO=!DEMO;
+  $('btn-demo').textContent=DEMO?'Hide example class':'Show example class';
+  rebuildBoard();renderAll();
+}
+var pendingScope=null,pendT=null;
+function resetLabels(){
+  pendingScope=null;
+  $('btn-clear-codes').textContent='Reset this podium';
+  $('btn-clear-all').textContent='Reset ALL podiums';
+}
+function clearCodes(scope,bid){
+  if(scope==='*all')scope='*';
+  var btn=$(bid||(scope==='*'?'btn-clear-all':'btn-clear-codes')),pk=scope+'|'+btn.id;
+  if(pendingScope!==pk){
+    resetLabels();pendingScope=pk;
+    btn.textContent=btn.id==='btn-clear-all'?'Tap again to erase every podium':'Tap again to erase 1st, 2nd and 3rd';
+    clearTimeout(pendT);pendT=setTimeout(resetLabels,4000);return;
+  }
+  resetLabels();
+  var mk=makeReset(scope);sendToForm(mk);MY_CODES.push(mk);
+  CODES=scope==='*'?[]:CODES.filter(function(c){return c.indexOf('AQR.')===0||!covers(scope,lessonOfCode(c))});
+  saveCodes();$('adm-codes-msg').hidden=true;
+  buildCodeRows();
+  if(IS_OWNER&&COL&&(scope==='*'||scope==='atom')){
+    COL.get().then(function(snap){var ch=Promise.resolve();snap.docs.forEach(function(d){ch=ch.then(function(){return COL.doc(d.id).delete()})});return ch}).then(function(){mine=null}).catch(function(){});
+  }
+  renderAll();toast(scope==='*'?'All podiums reset. Everyone will see them empty within a few minutes.':'Podium reset for '+scopeName(scope)+'. Everyone will see it empty within a few minutes.');
+}
+function copyCode(){
+  var ta=$('f-code'),btn=$('btn-code');
+  function fb(){ta.focus();ta.select();btn.textContent='Select the code above and copy it'}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(function(){btn.textContent='Copied. Send it to your teacher'},fb);
+    else fb();
+  }catch(e){fb()}
+}
+
+/* ---------- Teacher view ---------- */
+function csvCell(v){
+  var s=String(v==null?'':v);
+  if(/^[=+\-@]/.test(s))s="'"+s;
+  return '"'+s.replace(/"/g,'""')+'"';
+}
+function subjText(r){
+  var k=Object.keys(r.subjs||{});
+  if(!k.length)return '–';
+  return k.map(function(x){var v=r.subjs[x];return esc(subjByKey(x).en)+' ('+(v.f?v.f+' finished':v.p+' started')+')'}).join('<br>');
+}
+function statusOf(r){
+  if(r.status==='playing'){return Date.now()-(r.lastAt||0)<180000?['Playing','on']:['Left mid-game','']}
+  if((r.finished||0)>0)return ['Finished','fin'];
+  return ['Joined',''];
+}
+function renderAdmin(){
+  renderPodium($('adm-pod'),true);
+  var rows=board.slice();
+  var fin=rows.filter(function(r){return (r.finished||0)>0&&r.bestCorrect!=null}).sort(cmpRows);
+  var rest=rows.filter(function(r){return !((r.finished||0)>0&&r.bestCorrect!=null)}).sort(function(a,b){return (b.lastAt||0)-(a.lastAt||0)});
+  var all=fin.concat(rest);
+  var runs=rows.reduce(function(a,r){return a+(r.finished||0)},0);
+  var avg=fin.length?(fin.reduce(function(a,r){return a+(r.bestCorrect||0)},0)/fin.length):0;
+  var now=rows.filter(function(r){return r.status==='playing'&&Date.now()-(r.lastAt||0)<180000}).length;
+  $('adm-sub').textContent=DEMO?'Showing an example class, not real students. Tap "Hide example class" to remove it.':SHEET_STATE==='ok'?'Reading your Google Form responses automatically. New results appear within a few minutes.':BOARD_STATE==='live'?'Updates live as students play, and when you add result codes.':'Paste the Result column from your Google Form below to see the class.';
+  $('adm-kpis').innerHTML=
+    '<div class="kpi"><span class="eyebrow">Players</span><b>'+rows.length+'</b></div>'+
+    '<div class="kpi"><span class="eyebrow">Finished runs</span><b>'+runs+'</b></div>'+
+    '<div class="kpi"><span class="eyebrow">Average best</span><b>'+(fin.length?avg.toFixed(1)+'/15':'–')+'</b></div>'+
+    '<div class="kpi"><span class="eyebrow">'+(BOARD_STATE==='live'?'Playing now':'Results added')+'</span><b>'+(BOARD_STATE==='live'?now:allCodes().filter(function(c){return c.indexOf('AQ1.')===0}).length)+'</b></div>';
+  if(!all.length){
+    $('adm-tbl').innerHTML='<p class="best">Nobody yet. Paste the Result column from your Google Form above and the table fills in.</p>';
+  }else{
+    var h='<table><thead><tr><th>#</th><th>Name</th><th>Subjects played</th><th>Status</th><th>This run</th><th>Last run</th><th>Best</th><th>Runs</th><th>All answers</th><th>Active</th>'+'<th></th>'+'</tr></thead><tbody>';
+    all.forEach(function(r,i){
+      var st=statusOf(r),isFin=(r.finished||0)>0&&r.bestCorrect!=null;
+      h+='<tr><td>'+(isFin?(i+1):'–')+'</td>'+
+        '<td>'+esc(r.name||'Player')+'</td>'+
+        '<td>'+subjText(r)+'</td>'+
+        '<td><span class="pill '+st[1]+'">'+st[0]+'</span></td>'+
+        '<td>'+(r.status==='playing'?(r.answered||0)+'/15 · '+fmt(r.liveScore||0)+' pts':'–')+'</td>'+
+        '<td>'+(r.lastScore!=null?(r.lastCorrect||0)+'/15 · '+fmt(r.lastScore)+' pts':'–')+'</td>'+
+        '<td>'+(isFin?scoreText(r):'–')+'</td>'+
+        '<td>'+(r.finished||0)+(r.plays?' of '+r.plays+' started':'')+'</td>'+
+        '<td>'+(r.totalAnswered||0)+'</td>'+
+        '<td>'+ago(r.lastAt)+'</td>'+
+        '<td><button class="btn danger sm" type="button" data-del="'+esc(r.id)+'" data-name="'+esc(r.name||'Player')+'">'+(pendingDel===r.id?'Confirm':'Remove')+'</button></td>'+
+        '</tr>';
+    });
+    $('adm-tbl').innerHTML=h+'</tbody></table>';
+  }
+  /* most missed */
+  var agg={};
+  rows.forEach(function(r){
+    var qs=r.qs||{};
+    Object.keys(qs).forEach(function(k){
+      var a=agg[k]||[0,0];agg[k]=[a[0]+(qs[k][0]||0),a[1]+(qs[k][1]||0)];
+    });
+  });
+  var list=Object.keys(agg).filter(function(k){return agg[k][1]>0&&QBYID[+k]}).sort(function(a,b){
+    return (agg[b][1]/agg[b][0])-(agg[a][1]/agg[a][0])||agg[b][1]-agg[a][1];
+  }).slice(0,5);
+  $('adm-miss').innerHTML=list.length?list.map(function(k){
+    var q=QBYID[+k],a=agg[k];
+    return '<div class="miss"><b>'+Math.round(a[1]/a[0]*100)+'% missed</b><span>L'+q.lv+' · '+esc(q.q)+' <span class="best">('+a[1]+' of '+a[0]+' answers)</span></span></div>';
+  }).join(''):'<p class="best">No wrong answers recorded yet.</p>';
+  $('adm-remote').textContent=REMOTE_MSG;
+  $('adm-danger').hidden=true;
+  $('btn-reset').textContent=pendingReset?'Tap again to confirm':'Clear all scores';
+  $('btn-csv').hidden=!DL;
+}
+function downloadCsv(){
+  if(!DL)return;
+  var head=['Name','Status','Answered this run','Last run correct','Last run points','Best correct','Best points','Finished runs','Started runs','All answers','Last active'];
+  var rows=board.slice().sort(function(a,b){return cmpRows(a,b)||((b.lastAt||0)-(a.lastAt||0))});
+  var lines=[head.map(csvCell).join(',')];
+  rows.forEach(function(r){
+    lines.push([r.name,statusOf(r)[0],r.status==='playing'?(r.answered||0):'',r.lastCorrect,r.lastScore,r.bestCorrect,r.best,r.finished||0,r.plays||0,r.totalAnswered||0,r.lastAt?new Date(r.lastAt).toISOString():''].map(csvCell).join(','));
+  });
+  DL.save({filename:'class-quest-'+BL+'-results.csv',data:lines.join('\n')}).catch(function(){});
+}
+function resetAll(){
+  if(!IS_OWNER||!COL)return;
+  if(!pendingReset){pendingReset=true;renderAdmin();setTimeout(function(){pendingReset=false;if(!$('s-admin').hidden)renderAdmin()},4000);return}
+  pendingReset=false;
+  COL.get().then(function(snap){
+    var chain=Promise.resolve();
+    snap.docs.forEach(function(d){chain=chain.then(function(){return COL.doc(d.id).delete()})});
+    return chain;
+  }).then(function(){mine=null;toast('All scores cleared.')},function(){toast('Could not clear every score. Try again.')});
+}
+function removePlayer(id,name){
+  if(pendingDel!==id){
+    pendingDel=id;renderAdmin();
+    clearTimeout(delT);delT=setTimeout(function(){pendingDel=null;if(!$('s-admin').hidden)renderAdmin()},4000);
+    return;
+  }
+  pendingDel=null;
+  if(id&&id.indexOf('code:')===0){
+    var sc=(BL==='*all'||BL==='*week')?'*':BL;
+    var targetName=name||id.slice(5);
+    var mk=makeHide(targetName,sc);
+    sendToForm(mk);
+    MY_CODES.push(mk);
+    CODES.push(mk);
+    saveCodes();
+    buildCodeRows();
+    renderAll();
+    toast('Removed '+targetName+' from '+scopeName(sc)+'.');
+    return;
+  }
+  if(IS_OWNER&&COL){
+    COL.doc(id).delete().then(function(){if(id===UID)mine=null;renderAll()},function(){toast('Could not remove that player.')});
+  }
+}
+
+/* ---------- Start ---------- */
+function bestKey(){return CUR==='atom'?'atomquest-best-v1':'classquest-best-'+CUR}
+function readBest(){try{return +localStorage.getItem(bestKey())||0}catch(e){return 0}}
+function gridSVG(){
+  var o='<svg class="atom" viewBox="0 0 110 110" aria-hidden="true">';
+  for(var c=0;c<10;c++)for(var r=0;r<10;r++){
+    var on=c<3||(c===3&&r<7);
+    o+='<rect x="'+(c*10+1)+'" y="'+(r*10+1)+'" width="8" height="8" rx="1.5" fill="'+(on?(c<3?'var(--gold)':'var(--proton)'):'none')+'" stroke="var(--line)" stroke-width="1"/>';
+  }
+  return o+'</svg>';
+}
+var ATOM_SVG="<svg class=\"atom\" viewBox=\"0 0 220 220\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"var(--line)\" stroke-width=\"2\"><ellipse cx=\"110\" cy=\"110\" rx=\"96\" ry=\"34\"/><ellipse cx=\"110\" cy=\"110\" rx=\"96\" ry=\"34\" transform=\"rotate(60 110 110)\"/><ellipse cx=\"110\" cy=\"110\" rx=\"96\" ry=\"34\" transform=\"rotate(120 110 110)\"/></g><g stroke=\"var(--surface)\" stroke-width=\"2\"><circle cx=\"102\" cy=\"106\" r=\"10\" fill=\"var(--proton)\"/><circle cx=\"118\" cy=\"105\" r=\"10\" fill=\"var(--neutron)\"/><circle cx=\"110\" cy=\"96\" r=\"10\" fill=\"var(--neutron)\"/><circle cx=\"110\" cy=\"119\" r=\"10\" fill=\"var(--proton)\"/><circle cx=\"110\" cy=\"108\" r=\"10\" fill=\"var(--proton)\"/></g><g fill=\"var(--gold)\"><g transform=\"rotate(0 110 110)\"><circle r=\"6\"><animateMotion dur=\"4s\" repeatCount=\"indefinite\" path=\"M14,110 a96,34 0 1,0 192,0 a96,34 0 1,0 -192,0\"/></circle></g><g transform=\"rotate(60 110 110)\"><circle r=\"6\"><animateMotion dur=\"5.5s\" repeatCount=\"indefinite\" path=\"M14,110 a96,34 0 1,0 192,0 a96,34 0 1,0 -192,0\"/></circle></g><g transform=\"rotate(120 110 110)\"><circle r=\"6\"><animateMotion dur=\"7s\" repeatCount=\"indefinite\" path=\"M14,110 a96,34 0 1,0 192,0 a96,34 0 1,0 -192,0\"/></circle></g></g></svg>";
+function applyLesson(key){
+  CUR=BL=key;
+  var L=lessonByKey(key);
+  LEVELS=LEVELS_BASE.map(function(b,i){return {n:b.n,name:b.name,time:b.time,base:b.base,sym:L.lv[i].sym,z:L.lv[i].z,el:L.lv[i].el,blurb:L.lv[i].blurb}});
+  SUBJ_CUR=L.subject;$('h-eyebrow').textContent='1st Prep · '+subjByKey(L.subject).en+' · '+L.unit;
+  $('h-title').textContent=L.name;
+  $('h-sub').textContent=L.desc+' Answer 15 questions across 3 levels, build a streak, and read each explanation to learn from it.';
+  $('hero-art').innerHTML=L.art==='atom'?ATOM_SVG:L.art==='grid'?gridSVG():tileHTML({n:1,sym:L.tile.sym,z:L.tile.z,el:L.tile.el},'lg');
+  buildCodeRows();
+}
+var SEEN_KEY='classquest-seen-v1',NOTIFIED={};
+function seenList(){try{var a=JSON.parse(lsGet(SEEN_KEY)||'null');return Array.isArray(a)?a:null}catch(e){return null}}
+function realKeys(){return LESSONS.filter(function(L){return !L.mix}).map(function(L){return L.key})}
+function markSeen(k){var s=seenList()||[];if(s.indexOf(k)<0){s.push(k);lsSet(SEEN_KEY,JSON.stringify(s))}}
+function isNew(k){var s=seenList();return !!s&&s.indexOf(k)<0}
+function newLessons(){return LESSONS.filter(function(L){return !L.mix&&isNew(L.key)})}
+if(!seenList())lsSet(SEEN_KEY,JSON.stringify(realKeys()));
+function lcardHTML(L,idx){
+  var t={n:(idx%3)+1,sym:L.tile.sym,z:L.tile.z,el:L.tile.el};
+  return '<li><button class="lcard'+(L.mix?' mix':'')+'" type="button" data-lesson="'+esc(L.key)+'">'+(isNew(L.key)?'<span class="newb">NEW</span>':'')+tileHTML(t,'sm')+'<span class="tx"><span class="u" dir="auto">'+esc(L.unit)+'</span><span class="n" dir="auto">'+esc(L.name)+'</span><span class="m">15 questions · 3 levels</span></span><span class="go" aria-hidden="true">›</span></button></li>';
+}
+function subjLessons(k){return LESSONS.filter(function(L){return L.subject===k&&!L.mix})}
+function renderNotices(){
+  var nl=newLessons(),h='';
+  nl.forEach(function(L){
+    h+='<div class="card notice"><div class="nt"><div class="eyebrow">New lesson · '+esc(subjByKey(L.subject).en)+'</div><b dir="auto">'+esc(L.name)+'</b></div><div class="btnrow" style="flex:0 0 auto"><button class="btn sm" type="button" data-play="'+esc(L.key)+'">Play</button><button class="btn ghost sm" type="button" data-dismiss="'+esc(L.key)+'">Dismiss</button></div></div>';
+  });
+  $('notices').innerHTML=h;
+  var ab=$('btn-alerts');ab.hidden=!(window.Notification&&Notification.permission==='default');
+}
+function renderHome(){
+  $('subject-list').innerHTML=SUBJECTS.map(function(s,i){
+    var ls=subjLessons(s.key),n=ls.length,nw=ls.some(function(L){return isNew(L.key)});
+    var t={n:(i%3)+1,sym:s.sym,z:s.z,el:s.en};
+    return '<li><button class="lcard'+(n?'':' dim')+'" type="button" data-subject="'+s.key+'">'+(nw?'<span class="newb">NEW</span>':'')+tileHTML(t,'sm')+'<span class="tx"><span class="n">'+esc(s.en)+'</span><span class="m">'+(n?n+(n===1?' lesson':' lessons'):'Coming soon')+'</span></span><span class="go" aria-hidden="true">›</span></button></li>';
+  }).join('');
+  renderNotices();renderScopePods();
+}
+function renderSubject(key){
+  SUBJ_CUR=key;
+  var s=subjByKey(key),ls=subjLessons(key),h='';
+  $('sj-eyebrow').textContent='1st Prep · Pick a lesson';
+  $('sj-title').textContent=s.en;
+  $('sj-pod-t').textContent='Podium · '+s.en;
+  $('sj-board').hidden=!ls.length;
+  if(!ls.length){
+    h='<ul class="lcards"><li><div class="lcard soon">'+tileHTML({n:2,sym:'…',z:'',el:'Soon'},'sm')+'<span class="tx"><span class="u">'+esc(s.en)+'</span><span class="n">Coming soon</span><span class="m">The lessons are on the way. Stay tuned!</span></span></div></li></ul>';
+  }else{
+    var mx=LESSONS.filter(function(L){return L.mix&&L.subject===key})[0];
+    if(mx)h+='<div class="gl">Every lesson in one quiz</div><ul class="lcards">'+lcardHTML(mx,1)+'</ul>';
+    h+='<div class="gl">Lessons</div><ul class="lcards">';
+    ls.forEach(function(L,i){h+=lcardHTML(L,i)});
+    h+='</ul><ul class="lcards" style="margin-top:10px"><li><div class="lcard soon">'+tileHTML({n:2,sym:'…',z:'',el:'Soon'},'sm')+'<span class="tx"><span class="u">More lessons</span><span class="n">Wait for the rest of the lessons</span><span class="m">New lessons are on the way. Stay tuned!</span></span></div></li></ul>';
+  }
+  $('lesson-list').innerHTML=h;
+  renderScopePods();
+}
+function needName(){
+  var n=cleanName($('pname').value),e=$('name-err-home');
+  if(n){lsSet(NAME_KEY,n);e.hidden=true;return false}
+  e.textContent='Type your name first. You only need to do this once.';e.hidden=false;$('pname').focus();return true;
+}
+function openSubject(key){if(needName())return;renderSubject(key);show('s-subject')}
+function selectLesson(key){
+  if(needName())return;
+  markSeen(key);
+  applyLesson(key);
+  S=null;initStart();renderAll();show('s-start');
+}
+function initStart(){
+  $('lv-list').innerHTML=LEVELS.map(function(L){
+    return '<li class="lvrow">'+tileHTML(L)+'<div><div class="t">Level '+L.n+' · '+esc(L.name)+'</div><div class="b">'+esc(L.blurb)+'</div><div class="m">5 questions · '+L.time+' s each</div></div></li>';
+  }).join('');
+  if(!$('pname').value){var nm=lsGet(NAME_KEY);if(nm)$('pname').value=cleanName(nm)}
+  soundLabel();updateGreet();
+  var b=readBest();
+  $('best').hidden=!b;
+  if(b){$('best').textContent='Your best score on this lesson, on this device: '+fmt(b)}
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var ms=$('hero-art').querySelectorAll('animateMotion');
+    for(var i=0;i<ms.length;i++){ms[i].parentNode.removeChild(ms[i])}
+  }
+}
+
+function startGame(){
+  guardStart(startGameNow);
+}
+function startGameNow(){
+  S={
+    lv:0,qi:0,score:0,streak:0,bestStreak:0,
+    lvPts:[0,0,0],lvOk:[0,0,0],res:[],pips:[],life:{f:1,t:1},used:0,fast:0,usedQ:false,badges:[],
+    practice:$('practice').checked,lesson:CUR,
+    name:cleanName($('pname').value)||'Player',
+    order:[],cur:null,locked:false,iv:null,t0:0,limit:0,left:0
+  };
+  progress('start');
+  toast('Welcome, '+S.name+'! Good luck.');
+  if(!S.practice)sendToForm(makeJoin());
+  beginLevel();
+}
+
+function beginLevel(){
+  S.qi=0;S.pips=[];S.life={f:1,t:1};
+  S.order=shuffle(poolFor(CUR).filter(function(q){return q.lv===S.lv+1})).slice(0,5);
+  app.setAttribute('data-lv',String(S.lv+1));
+  show('s-quiz');
+  renderQ();
+}
+
+/* ---------- Quiz ---------- */
+function renderQ(){
+  var L=LEVELS[S.lv],Q=S.order[S.qi];
+  S.cur={Q:Q,opts:shuffle(Q.opts.map(function(t,i){return {t:t,c:i===Q.a}}))};
+  S.locked=false;S.usedQ=false;updateLifes();
+  $('q-tile').innerHTML=tileHTML(L,'sm');
+  $('q-level').textContent='Level '+L.n+' · '+L.name;
+  $('q-count').textContent='Question '+(S.qi+1)+' of '+S.order.length;
+  $('q-score').textContent=fmt(S.score);
+  updateStreak();
+  var pips='';
+  for(var i=0;i<S.order.length;i++){
+    pips+='<span class="'+(S.pips[i]||(i===S.qi?'cur':''))+'"></span>';
+  }
+  $('q-pips').innerHTML=pips;
+  $('q-text').textContent=Q.q;
+  $('q-extra').innerHTML=Q.extra||'';
+  var box=$('q-opts');
+  box.innerHTML='';
+  S.cur.opts.forEach(function(o,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='opt';
+    var k=document.createElement('span');k.className='key';k.textContent=String.fromCharCode(65+i);
+    var t=document.createElement('span');t.className='txt';t.dir='auto';t.textContent=o.t;
+    b.appendChild(k);b.appendChild(t);
+    b.addEventListener('click',function(){pick(i)});
+    box.appendChild(b);
+  });
+  $('q-fb').hidden=true;
+  $('q-keys').hidden=false;
+  startTimer();
+}
+
+function updateStreak(){
+  var c=$('q-streak');
+  c.textContent='Streak ×'+S.streak;
+  c.className='chip'+(S.streak>=2?' hot':'');
+}
+
+function startTimer(){
+  var L=LEVELS[S.lv];
+  S.limit=L.time*1000;
+  $('q-timerrow').hidden=S.practice;
+  if(S.practice){S.left=0;return}
+  S.t0=performance.now();S.nextBeat=0;
+  $('q-fill').classList.remove('low');
+  tick();
+  S.iv=setInterval(tick,100);
+}
+function tick(){
+  var left=Math.max(0,S.limit-(performance.now()-S.t0));
+  var f=$('q-fill');
+  f.style.width=(left/S.limit*100)+'%';
+  f.classList.toggle('low',left/S.limit<0.25);
+  $('q-time').textContent=Math.ceil(left/1000)+'s';
+  var hot=left>0&&left<=10000;
+  $('q-time').classList.toggle('hot',hot);
+  if(hot&&!S.practice&&!S.locked){var nw=performance.now();if(nw>=(S.nextBeat||0)){S.nextBeat=nw+beat(left)}}
+  if(left<=0){stopTimer();timeUp()}
+}
+function beat(left){
+  var gap=380+620*Math.max(0,Math.min(1,left/10000));
+  var el=$('pulse');el.style.setProperty('--beat',Math.round(gap*0.9)+'ms');
+  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
+  var tl=$('q-time');tl.classList.remove('pop');void tl.offsetWidth;tl.classList.add('pop');
+  if(!MUTED&&AC){try{var n=AC.currentTime;tone(70,n,0.14,'sine',0.5);tone(58,n+0.16,0.18,'sine',0.35)}catch(e){}}
+  try{if(navigator.vibrate)navigator.vibrate([35,60,25])}catch(e){}
+  return gap;
+}
+function stopTimer(){
+  if(S.iv){clearInterval(S.iv);S.iv=null}
+  var pl=$('pulse');if(pl)pl.classList.remove('on');
+  $('q-time').classList.remove('hot','pop');
+  S.left=S.practice?0:Math.max(0,S.limit-(performance.now()-S.t0));
+}
+
+function pick(i){
+  if(S.locked)return;
+  if(S.cur.opts[i].gone)return;
+  S.locked=true;
+  stopTimer();
+  resolve(S.cur.opts[i].c,i,false);
+}
+function timeUp(){
+  if(S.locked)return;
+  S.locked=true;
+  resolve(false,null,true);
+}
+
+var CHEER_STREAK=['{n} in a row! You are on fire!','{n} correct in a row. Unstoppable!','Wow, {n} straight! Keep that streak alive.'];
+var CHEER_KEEP=['No worries, mistakes help you learn. You have got this!','Keep going! The next one is yours.','Every champion gets some wrong. Read the explanation and bounce back!','Shake it off and stay focused. You can do it!'];
+var CHEER_GEN=['Great job! Keep it up!','You are doing really well!','Nice work. Stay focused!','Smart thinking! One step closer to the podium.'];
+function pickOne(a){return a[Math.floor(Math.random()*a.length)]}
+var AR_STREAK=['{n} إجابات صح ورا بعض! إنت نار!','{n} صح ورا بعض. مفيش حد يوقفك!','برافو! {n} ورا بعض، كمّل كده!'];
+var AR_KEEP=['ولا يهمك، الغلطة بتعلّمنا. إنت تقدر!','كمّل، السؤال الجاي بتاعك!','كل بطل بيغلط. اقرأ الشرح وارجع أقوى!','ركّز وحاول تاني، إنت قدها!'];
+var AR_GEN=['شغل ممتاز! كمّل كده!','إنت بتتقدم جامد!','أحسنت! ركّز وكمّل.','ذكاء! خطوة كمان وتبقى على المنصة.'];
+function isArLesson(){var k=S&&S.lesson;var sj=(typeof subjectOf==='function')?subjectOf(k):'';return sj==='arabic'||sj==='social'}
+function resolve(ok,idx,timeout){
+  var L=LEVELS[S.lv],Q=S.cur.Q,opts=S.cur.opts;
+  var pts=0,parts=[];
+  if(ok){
+    S.streak++;
+    if(S.streak>S.bestStreak)S.bestStreak=S.streak;
+    var bs=S.usedQ?Math.round(L.base/2):L.base;
+    pts+=bs;parts.push(bs+' base'+(S.usedQ?' (lifeline)':''));
+    if(!S.practice){
+      var sp=Math.round(50*S.left/S.limit);
+      if(S.left/S.limit>=0.8&&!S.usedQ)S.fast++;
+      if(sp>0){pts+=sp;parts.push(sp+' speed')}
+    }
+    if(S.streak>=2){
+      var sb=20*Math.min(S.streak-1,5);
+      pts+=sb;parts.push(sb+' streak');
+    }
+    S.lvOk[S.lv]++;
+  }else{
+    S.streak=0;
+  }
+  S.score+=pts;S.lvPts[S.lv]+=pts;
+  S.pips[S.qi]=ok?'ok':'no';
+  S.res.push({Q:Q,ok:ok,timeout:timeout,lv:S.lv,picked:idx===null?null:opts[idx].t});
+  sfx(ok?'ok':'no');
+  progress('answer');
+
+  /* paint options */
+  var btns=$('q-opts').children;
+  for(var j=0;j<btns.length;j++){
+    var b=btns[j];
+    b.disabled=true;
+    if(opts[j].c){
+      b.classList.add('right');
+      b.insertAdjacentHTML('beforeend','<span class="mark" style="color:var(--good)">'+ICON_OK+'</span><span class="sr">Correct answer</span>');
+    }else if(j===idx){
+      b.classList.add('wrong');
+      b.insertAdjacentHTML('beforeend','<span class="mark" style="color:var(--bad)">'+ICON_NO+'</span><span class="sr">Your answer, incorrect</span>');
+    }else{
+      b.classList.add('dim');
+    }
+  }
+
+  /* header */
+  $('q-score').textContent=fmt(S.score);
+  updateStreak();
+  var pips=$('q-pips').children;
+  for(var p=0;p<pips.length;p++){
+    pips[p].className=S.pips[p]||(p===S.qi+1?'cur':'');
+  }
+
+  /* feedback */
+  var fb=$('q-fb');
+  fb.className='fb '+(ok?'ok':'no');
+  $('fb-title').innerHTML=(ok?ICON_OK:ICON_NO)+'<span>'+(ok?'Correct':(timeout?'Time’s up':'Not quite'))+'</span>';
+  $('fb-pts').textContent=ok?('+'+pts+' points  ('+parts.join(' + ')+')'):'0 points. Streak reset.';
+  var ch='',n=S.res.length;
+  var AR=isArLesson();
+  if(ok&&S.streak>=3&&S.streak%3===0)ch=pickOne(AR?AR_STREAK:CHEER_STREAK).replace('{n}',S.streak);
+  else if(!ok)ch=pickOne(AR?AR_KEEP:CHEER_KEEP);
+  else if(n%3===0)ch=pickOne(AR?AR_GEN:CHEER_GEN);
+  else if(S.qi===2)ch=AR?'وصلت نص المستوى. كمّل!':'Halfway through this level. Keep it up!';
+  $('fb-cheer').setAttribute('dir',AR?'rtl':'ltr');$('fb-cheer').textContent=ch;$('fb-cheer').hidden=!ch;
+  $('fb-text').textContent=Q.e;
+  $('btn-next').textContent=(S.qi===S.order.length-1)?'Finish level':'Next question';
+  fb.hidden=false;
+  $('q-keys').hidden=true;
+  updateLifes();
+  var nb=$('btn-next');
+  try{nb.focus({preventScroll:true})}catch(e){nb.focus()}
+  fb.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
+function next(){
+  S.qi++;
+  if(S.qi<S.order.length){renderQ();window.scrollTo(0,0)}
+  else levelDone();
+}
+
+/* ---------- Level complete ---------- */
+function levelDone(){
+  var L=LEVELS[S.lv],ok=S.lvOk[S.lv],st=starCount(ok);
+  $('lv-tile').innerHTML=tileHTML(L,'lg');
+  $('lv-title').textContent='Level '+L.n+' complete';
+  var s=$('lv-stars');
+  s.innerHTML=starsSVG(st,40);
+  s.setAttribute('aria-label',st+' of 3 stars');
+  var msg=['Keep going, every explanation helps.','Good start.','Nice work.','Flawless.'][st];
+  $('lv-sum').textContent=ok+' of '+S.order.length+' correct · +'+fmt(S.lvPts[S.lv])+' points. '+msg;
+  $('lv-total').textContent='Total score: '+fmt(S.score);
+  var btn=$('btn-lv-next');
+  if(S.lv<LEVELS.length-1){
+    var N=LEVELS[S.lv+1];
+    $('lv-next').hidden=false;
+    $('lv-next').innerHTML=tileHTML(N)+'<div><div class="eyebrow">Next up</div><div class="t">Level '+N.n+' · '+N.name+'</div><div class="b">'+N.blurb+(S.practice?'':'. '+N.time+' s per question')+'</div></div>';
+    btn.textContent='Start Level '+N.n;
+  }else{
+    $('lv-next').hidden=true;
+    btn.textContent='See my results';
+  }
+  app.setAttribute('data-lv',String(L.n));
+  show('s-level');
+}
+
+/* ---------- Final ---------- */
+function rankFor(c){
+  if(c>=15)return ['Grand Master','Perfect run. You know this lesson inside out.'];
+  if(c>=12)return ['Star Student','Strong result. Review the few you missed and go for a perfect run.'];
+  if(c>=9)return ['Rising Pro','Solid base. Read the review below, then try again to climb higher.'];
+  if(c>=5)return ['Quest Explorer','You are getting there. Study the review and play again.'];
+  return ['Rookie','Every expert starts here. Read the review and try again.'];
+}
+function resultText(total,rk){
+  return (S.name||'I')+' scored '+fmt(S.score)+' points ('+total+'/15 correct) in Science Quest: '+lessonByKey(CUR).name+'. Rank: '+rk[0]+'. Can you beat that?'+(S.practice?' (Practice mode)':'');
+}
+
+function finalScreen(){
+  var total=S.lvOk.reduce(function(a,b){return a+b},0);
+  var rk=rankFor(total);
+  var newBest=false;
+  if(!S.practice){
+    try{
+      var prev=+localStorage.getItem(bestKey())||0;
+      if(S.score>prev){localStorage.setItem(bestKey(),String(S.score));newBest=prev>0}
+    }catch(e){}
+  }
+  app.removeAttribute('data-lv');
+  $('f-eyebrow').textContent='Quest complete · '+lessonByKey(CUR).name;
+  $('f-rank').textContent=rk[0];
+  $('f-name').textContent=S.name;
+  $('f-name').hidden=!S.name;
+  $('f-score').textContent=fmt(S.score)+' pts';
+  $('f-stats').innerHTML='<span><b>'+total+'/15</b> correct</span><span>Best streak <b>'+S.bestStreak+'</b></span>'+(S.practice?'<span>Practice mode</span>':'');
+  $('f-new').hidden=!newBest;
+  $('f-msg').textContent=rk[1];
+  finishRun(total);
+
+  $('f-levels').innerHTML=LEVELS.map(function(L,i){
+    return '<div class="row">'+tileHTML(L,'sm')+'<div class="grow"><div class="t">Level '+L.n+' · '+L.name+'</div><div class="m">'+S.lvOk[i]+'/5 correct · '+fmt(S.lvPts[i])+' pts</div></div><div class="stars" role="img" aria-label="'+starCount(S.lvOk[i])+' of 3 stars">'+starsSVG(starCount(S.lvOk[i]),22)+'</div></div>';
+  }).join('');
+
+  var missed=S.res.filter(function(r){return !r.ok});
+  var rev=$('f-review');
+  if(!missed.length){
+    rev.innerHTML='<p>Nothing to review. Every answer was correct.</p>';
+  }else{
+    rev.innerHTML=missed.map(function(r){
+      var Q=r.Q;
+      return '<details class="rv"><summary>'+esc(Q.q)+'</summary>'+(Q.extra||'')+
+        '<p><b>Right answer:</b> '+esc(Q.opts[Q.a])+'</p>'+
+        '<p>'+(r.timeout?'Time ran out on this one. ':(r.picked?'You chose: '+esc(r.picked)+'. ':''))+esc(Q.e)+'</p></details>';
+    }).join('');
+  }
+  var btn=$('btn-copy');
+  btn.textContent='Challenge a friend';
+  $('f-copyout').hidden=true;
+  $('f-copyout').value=resultText(total,rk);
+  show('s-final');
+}
+
+function copyResult(){
+  var ta=$('f-copyout'),btn=$('btn-copy');
+  function fallback(){
+    ta.hidden=false;ta.focus();ta.select();
+    btn.textContent='Select the text above and copy it';
+  }
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(function(){btn.textContent='Copied'},fallback);
+    }else{fallback()}
+  }catch(e){fallback()}
+}
+
+/* ---------- Wiring ---------- */
+$('btn-start').addEventListener('click',startGame);
+$('btn-next').addEventListener('click',next);
+$('btn-lv-next').addEventListener('click',function(){
+  if(S.lv<LEVELS.length-1){S.lv++;beginLevel()}
+  else finalScreen();
+});
+$('btn-copy').addEventListener('click',copyResult);
+$('btn-again').addEventListener('click',function(){S=null;initStart();show('s-start')});
+$('btn-home').addEventListener('click',function(){S=null;openSubject(SUBJ_CUR)});
+$('btn-back-home').addEventListener('click',function(){S=null;openSubject(SUBJ_CUR)});
+$('subject-list').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-subject]'):null;if(b)openSubject(b.getAttribute('data-subject'))});
+$('notices').addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('button'):null;if(!t)return;
+  if(t.getAttribute('data-play')){var k=t.getAttribute('data-play');SUBJ_CUR=subjectOf(k);selectLesson(k);renderHome()}
+  else if(t.getAttribute('data-dismiss')){markSeen(t.getAttribute('data-dismiss'));renderHome()}
+});
+$('btn-alerts').addEventListener('click',function(){try{Notification.requestPermission().then(renderNotices)}catch(e){}});
+$('btn-subj-back').addEventListener('click',function(){show('s-home')});
+$('lesson-list').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-lesson]'):null;if(b)selectLesson(b.getAttribute('data-lesson'))});
+
+document.addEventListener('keydown',function(e){
+  if($('s-quiz').hidden||!S||S.locked)return;
+  var tg=e.target&&e.target.tagName;
+  if(tg==='INPUT'||tg==='TEXTAREA')return;
+  var map={'1':0,'2':1,'3':2,'4':3,'a':0,'b':1,'c':2,'d':3};
+  var k=String(e.key).toLowerCase();
+  if(Object.prototype.hasOwnProperty.call(map,k)&&map[k]<S.cur.opts.length){pick(map[k])}
+});
+
+$('life-f').addEventListener('click',useFifty);
+$('life-t').addEventListener('click',useTime);
+$('btn-sound').addEventListener('click',function(){
+  MUTED=!MUTED;lsSet(MUTE_KEY,MUTED?'1':'0');soundLabel();
+  if(!MUTED){initAudio();sfx('ok')}
+});
+$('btn-admin').addEventListener('click',function(){openAdmin()});
+$('btn-admin-back').addEventListener('click',function(){applyLesson(CUR);show('s-home')});
+$('btn-csv').addEventListener('click',downloadCsv);
+$('btn-add-codes').addEventListener('click',function(){addCodesFromText($('adm-codes').value);$('adm-codes').value=''});
+$('btn-clear-codes').addEventListener('click',function(){clearCodes(BL,'btn-clear-codes')});
+$('btn-clear-all').addEventListener('click',function(){clearCodes('*','btn-clear-all')});
+$('adm-lesson').addEventListener('change',function(){BL=$('adm-lesson').value;DEMO=false;$('btn-demo').textContent='Show example class';buildCodeRows();renderAll()});
+$('btn-demo').addEventListener('click',toggleDemo);
+$('btn-code').addEventListener('click',copyCode);
+$('btn-reset').addEventListener('click',resetAll);
+$('adm-tbl').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-del]'):null;
+  if(b)removePlayer(b.getAttribute('data-del'),b.getAttribute('data-name'));
+});
+
+var PIN_HASH='1q8fcrj',pinTaps=0,pinT=null,pinFails=0;
+function pinHash(p){var h=5381,s='aq-teacher|'+p+'|x';for(var r=0;r<3;r++){for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0}return (h>>>0).toString(36)}
+$('credit').addEventListener('click',function(){
+  pinTaps++;clearTimeout(pinT);pinT=setTimeout(function(){pinTaps=0},3000);
+  if(pinTaps>=5){pinTaps=0;$('pin-row').hidden=false;$('pin-in').focus()}
+});
+function openAdmin(){
+  var sel=$('adm-lesson');
+  BL='*all';
+  sel.innerHTML='<option value="*all">All subjects</option>'+SUBJECTS.map(function(s){
+    var ls=LESSONS.filter(function(L){return L.subject===s.key&&!L.mix});
+    return ls.length?'<optgroup label="'+esc(s.en)+'"><option value="s:'+s.key+'">All '+esc(s.en)+'</option>'+ls.map(function(L){return '<option value="'+esc(L.key)+'">'+esc(L.name)+'</option>'}).join('')+'</optgroup>':'';
+  }).join('');
+  sel.value=BL;buildCodeRows();
+  show('s-admin');renderAdmin();
+}
+function tryPin(){
+  var v=$('pin-in').value.trim(),e=$('pin-err');
+  if(pinHash(v)===PIN_HASH){
+    $('pin-in').value='';$('pin-row').hidden=true;e.hidden=true;pinFails=0;
+    openAdmin();
+  }else{
+    pinFails++;e.textContent='Wrong code.';e.hidden=false;$('pin-in').value='';
+    if(pinFails>=5){$('pin-go').disabled=true;setTimeout(function(){$('pin-go').disabled=false;pinFails=0},30000)}
+  }
+}
+$('pin-go').addEventListener('click',tryPin);
+$('pin-in').addEventListener('keydown',function(e){if(e.key==='Enter')tryPin()});
+function updateGreet(){var n=cleanName($('pname').value);$('hm-greet').textContent=n?'Welcome, '+n+'!':'';$('greet').textContent=n?'Welcome, '+n+'! Ready for Level 1?':''}
+$('pname').addEventListener('input',function(){updateGreet();var n=cleanName($('pname').value);if(n){lsSet(NAME_KEY,n);$('name-err-home').hidden=true}});
+{var nm0=lsGet(NAME_KEY);if(nm0)$('pname').value=cleanName(nm0);updateGreet()}
+/* ---------- Remote lessons from the shared sheet ("Lessons" and "Questions" tabs) ---------- */
+var REMOTE_KEY='classquest-remote-v1',REMOTE_AT=0,REMOTE_BUSY=false;
+var SUBJ_ALIAS={arabic:'arabic',english:'english',science:'science',math:'math',maths:'math',social:'social',studies:'social','عربي':'arabic','انجليزي':'english','ساينس':'science','ماث':'math','رياضيات':'math','دراسات':'social'};
+function cleanTxt(s,n){return String(s==null?'':s).replace(/[\u0000-\u001f\u007f]+/g,' ').replace(/\s+/g,' ').trim().slice(0,n||400)}
+function tabMatrix(d){
+  var t=d&&d.table;if(!t)return [];
+  var out=[],lab=(t.cols||[]).map(function(c){return cleanTxt(c&&c.label,200)});
+  if(lab.some(Boolean))out.push(lab);
+  (t.rows||[]).forEach(function(r){out.push((r.c||[]).map(function(c){return c&&c.v!=null?String(c.v):''}))});
+  return out;
+}
+function parseRemote(lm,qm){
+  var byKey={},qs={},seen={};
+  qm.forEach(function(r){
+    var id=parseInt(String(r[0]||'').trim(),10);
+    if(!(id>=1000&&id<100000)||String(id)!==String(r[0]).trim().replace(/\.0+$/,'')||seen[id])return;
+    var key=cleanTxt(r[1],30).toLowerCase(),lv=parseInt(r[2],10);
+    var q=cleanTxt(r[3],300),c=cleanTxt(r[4],200),w=[r[5],r[6],r[7]].map(function(x){return cleanTxt(x,200)}).filter(Boolean),e=cleanTxt(r[8],500);
+    if(!key||!(lv>=1&&lv<=3)||!q||!c||w.length<2)return;
+    seen[id]=1;
+    var o=mk(lv,q,c,w,e);o.id=id;o.ls=key;
+    (qs[key]=qs[key]||[]).push(o);
+  });
+  var out=[];
+  lm.forEach(function(r,i){
+    var key=cleanTxt(r[0],30).toLowerCase().replace(/[^a-z0-9_-]/g,'');
+    if(!key||key==='key'||key.indexOf('mix')===0||byKey[key])return;
+    var sj=SUBJ_ALIAS[cleanTxt(r[1],40).toLowerCase()],name=cleanTxt(r[3],80);
+    if(!sj||!name)return;
+    var list=qs[key]||[];
+    for(var l=1;l<=3;l++){if(list.filter(function(q){return q.lv===l}).length<5)return}
+    var sym=cleanTxt(r[5],4)||name.charAt(0).toUpperCase(),lab=cleanTxt(r[6],14)||'Quiz';
+    var L={key:key,subject:sj,unit:cleanTxt(r[2],40)||'Lesson',name:name,desc:cleanTxt(r[4],200)||'Questions on this lesson.',art:'tile',qs:list,tile:{sym:sym,z:'',el:lab},remote:true,ord:parseFloat(r[10])||(1000+i),
+      lv:[{sym:sym,z:1,el:'Easy',blurb:cleanTxt(r[7],80)||'Warm-up questions'},{sym:sym,z:2,el:'Medium',blurb:cleanTxt(r[8],80)||'A bit harder'},{sym:sym,z:3,el:'Hard',blurb:cleanTxt(r[9],80)||'The real challenge'}]};
+    byKey[key]=L;out.push(L);
+  });
+  out.sort(function(a,b){return a.ord-b.ord});
+  return {lessons:out};
+}
+function useRemote(lm,qm){REMOTE=parseRemote(lm,qm);regen()}
+function onRemoteChanged(){
+  buildCodeRows();renderHome();
+  if(!$('s-subject').hidden)renderSubject(SUBJ_CUR);
+  if(!$('s-admin').hidden)renderAll();
+}
+function announceNew(){
+  newLessons().forEach(function(L){
+    if(NOTIFIED[L.key])return;NOTIFIED[L.key]=1;
+    var msg='New lesson in '+subjByKey(L.subject).en+': '+L.name;
+    toast(msg);
+    try{if(window.Notification&&Notification.permission==='granted')new Notification('Class Quest',{body:msg})}catch(e){}
+  });
+}
+var REMOTE_MSG='Lessons sheet: not checked yet.',TAB_GID={Lessons:'2005776871',Questions:'1304389613'};
+var PUB_BASE='https://docs.google.com/spreadsheets/d/e/2PACX-1vR3kIXB30llM0Tg5SUBu9DFaYBHEIIi9qwC-bFygnD0yAvak1_SBGAZiKg9FSTtaO5zxPUp5yEvyhsl/pub?single=true&output=csv&gid=';
+function parseCsv(t){
+  var rows=[],row=[],f='',q=false,i=0,c;
+  t=String(t).replace(/^\ufeff/,'');
+  for(;i<t.length;i++){
+    c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===','){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+    else f+=c;
+  }
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  return rows;
+}
+function fetchTab(name,errs){
+  return sheetJsonp(name).then(tabMatrix).catch(function(e1){
+    errs.push(name+' (live): '+e1.message);
+    return fetch(PUB_BASE+TAB_GID[name]).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(t){
+      if(/^\s*</.test(t))throw new Error('not a CSV page');
+      return parseCsv(t);
+    });
+  });
+}
+function refreshRemote(force){
+  if(REMOTE_BUSY)return;
+  if(!force&&Date.now()-REMOTE_AT<20000)return;
+  REMOTE_BUSY=true;REMOTE_AT=Date.now();
+  var errs=[];
+  Promise.all([fetchTab('Lessons',errs),fetchTab('Questions',errs)]).then(function(r){
+    var lm=r[0],qm=r[1],st=JSON.stringify({l:lm,q:qm});
+    REMOTE_MSG='Lessons sheet: loaded ('+(lm.length)+' lesson rows, '+(qm.length)+' question rows).'+(errs.length?' Used backup route.':'');
+    if(st!==lsGet(REMOTE_KEY)){lsSet(REMOTE_KEY,st);useRemote(lm,qm);onRemoteChanged();announceNew()}
+  }).catch(function(e){
+    REMOTE_MSG='Lessons sheet: could not load. '+errs.concat([String(e&&e.message||e)]).join(' | ');
+  }).then(function(){REMOTE_BUSY=false;if(!$('s-admin').hidden)$('adm-remote').textContent=REMOTE_MSG});
+}
+try{var rc=JSON.parse(lsGet(REMOTE_KEY)||'null');if(rc&&rc.l&&rc.q)useRemote(rc.l,rc.q)}catch(e){}
+if(!seenList())lsSet(SEEN_KEY,JSON.stringify(realKeys()));
+/* ---------- Moving background ---------- */
+(function(){
+  var syms=['H₂O','π','Σ','Aa','★','+','√','e⁻','Ca','Zz','=','∞','Na','x²'],bg=$('bg'),reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for(var i=0;i<16;i++){
+    var s=document.createElement('span');
+    s.textContent=syms[i%syms.length];
+    s.style.left=(Math.random()*92)+'%';
+    s.style.fontSize=(22+Math.random()*30)+'px';
+    s.style.animationDuration=(22+Math.random()*26)+'s';
+    s.style.animationDelay=(-Math.random()*40)+'s';
+    if(reduce){s.style.bottom='auto';s.style.top=(Math.random()*90)+'%'}
+    bg.appendChild(s);
+  }
+})();
+/* ---------- First-time tour ---------- */
+var TOUR_KEY='classquest-tour-v1',tourI=0;
+var TOUR=[
+ {h:'Pick a subject',p:'Type your name once, then tap a subject and choose a lesson. New lessons show a gold NEW tag.',
+  art:'<svg viewBox="0 0 300 150"><g font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle"><rect x="14" y="14" width="64" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="46" y="36" fill="var(--ink)">Arabic</text><rect x="86" y="14" width="64" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="118" y="36" fill="var(--ink)">English</text><rect x="158" y="14" width="64" height="36" rx="8" fill="var(--l1)"/><text x="190" y="36" fill="#fff">Science</text><rect x="230" y="14" width="56" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="258" y="36" fill="var(--ink)">Math</text></g><path d="M190 54v14" stroke="var(--muted)" stroke-width="2"/><g fill="var(--surface)" stroke="var(--line)"><rect x="60" y="72" width="180" height="26" rx="8"/><rect x="60" y="104" width="180" height="26" rx="8"/></g><g font-family="sans-serif" font-size="11" font-weight="700" fill="var(--ink)"><text x="74" y="89">Lesson 1</text><text x="74" y="121">Lesson 2</text></g><rect x="196" y="66" width="38" height="14" rx="7" fill="var(--gold)"/><text x="215" y="76" font-family="sans-serif" font-size="9" font-weight="700" text-anchor="middle" fill="#241a00">NEW</text></svg>'},
+ {h:'Answer before time runs out',p:'Each lesson has 3 levels with 5 questions each. Tap the right answer. Faster answers earn more points.',
+  art:'<svg viewBox="0 0 300 150"><circle cx="40" cy="38" r="22" fill="none" stroke="var(--line)" stroke-width="6"/><path d="M40 16a22 22 0 1 1-21 29" fill="none" stroke="var(--l2)" stroke-width="6" stroke-linecap="round"/><text x="40" y="43" font-family="sans-serif" font-size="14" font-weight="800" text-anchor="middle" fill="var(--ink)">18</text><rect x="80" y="18" width="206" height="40" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="92" y="42" font-family="sans-serif" font-size="12" font-weight="700" fill="var(--ink)">What is the symbol of sodium?</text><g font-family="sans-serif" font-size="12" font-weight="700"><rect x="14" y="76" width="130" height="28" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="28" y="94" fill="var(--ink)">K</text><rect x="156" y="76" width="130" height="28" rx="8" fill="var(--good)"/><text x="170" y="94" fill="#fff">Na  ✓</text><rect x="14" y="112" width="130" height="28" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="28" y="130" fill="var(--ink)">S</text><rect x="156" y="112" width="130" height="28" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="170" y="130" fill="var(--ink)">Ca</text></g></svg>'},
+ {h:'Hear the heartbeat',p:'In the last 10 seconds your heart starts to pound, faster and faster. Stay calm and choose your answer!',
+  art:'<svg viewBox="0 0 300 150"><path d="M150 112C96 76 100 36 128 36c11 0 18 6 22 14 4-8 11-14 22-14 28 0 32 40-22 76z" fill="var(--bad)"/><path d="M10 78h70l12-22 14 44 14-34 10 12h40" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linejoin="round" transform="translate(0 -6) scale(.0)"/><path d="M12 128h60l10-18 12 34 12-26 8 10h30M198 128h30l8-18 12 34 12-26 8 10h12" fill="none" stroke="var(--muted)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="150" y="26" font-family="sans-serif" font-size="12" font-weight="800" text-anchor="middle" fill="var(--ink)">LAST 10 SECONDS</text></svg>'},
+ {h:'Points, streaks and help',p:'Base points + speed bonus + streak bonus. Stuck? Use 50/50 to remove two wrong answers, or +Time for extra seconds.',
+  art:'<svg viewBox="0 0 300 150"><g font-family="sans-serif" font-weight="800" text-anchor="middle"><rect x="14" y="16" width="86" height="50" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="57" y="38" font-size="11" fill="var(--muted)">BASE</text><text x="57" y="57" font-size="16" fill="var(--ink)">+100</text><rect x="107" y="16" width="86" height="50" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="150" y="38" font-size="11" fill="var(--muted)">SPEED</text><text x="150" y="57" font-size="16" fill="var(--ink)">+50</text><rect x="200" y="16" width="86" height="50" rx="10" fill="var(--surface)" stroke="var(--line)"/><text x="243" y="38" font-size="11" fill="var(--muted)">STREAK</text><text x="243" y="57" font-size="16" fill="var(--gold)">+80</text><rect x="40" y="86" width="100" height="40" rx="20" fill="var(--l1)"/><text x="90" y="111" font-size="14" fill="#fff">50/50</text><rect x="160" y="86" width="100" height="40" rx="20" fill="var(--l2)"/><text x="210" y="111" font-size="14" fill="#fff">+ Time</text></g></svg>'},
+ {h:'Climb the podium',p:'The top 3 players win a place on the class podium. Each subject has its own podium, and the home screen shows the best across all subjects.',
+  art:'<svg viewBox="0 0 300 150"><g font-family="sans-serif" font-weight="800" text-anchor="middle"><rect x="108" y="48" width="84" height="92" rx="6" fill="var(--gold)"/><text x="150" y="104" font-size="30" fill="#241a00">1</text><rect x="20" y="74" width="84" height="66" rx="6" fill="var(--l1)"/><text x="62" y="116" font-size="26" fill="#fff">2</text><rect x="196" y="90" width="84" height="50" rx="6" fill="var(--l3)"/><text x="238" y="124" font-size="24" fill="#fff">3</text></g><polygon points="150,8 154,20 167,20 157,28 161,40 150,33 139,40 143,28 133,20 146,20" fill="var(--gold)"/></svg>'}
+];
+function renderTour(){
+  var s=TOUR[tourI];
+  $('tour-art').innerHTML=s.art;$('tour-h').textContent=s.h;$('tour-p').textContent=s.p;
+  $('tour-dots').innerHTML=TOUR.map(function(_,i){return '<i class="'+(i===tourI?'on':'')+'"></i>'}).join('');
+  $('tour-back').hidden=tourI===0;
+  $('tour-next').textContent=tourI===TOUR.length-1?'Let’s play!':'Next';
+}
+function openTour(){tourI=0;renderTour();$('tour').hidden=false}
+function closeTour(){$('tour').hidden=true;lsSet(TOUR_KEY,'1');if(!cleanName($('pname').value)){try{$('pname').focus()}catch(e){}}}
+$('tour-skip').addEventListener('click',closeTour);
+$('tour-back').addEventListener('click',function(){if(tourI>0){tourI--;renderTour()}});
+$('tour-next').addEventListener('click',function(){if(tourI<TOUR.length-1){tourI++;renderTour()}else closeTour()});
+$('btn-tour').addEventListener('click',openTour);
+applyLesson('atom');
+loadCodes();
+renderHome();
+initStart();
+show('s-home');
+initDb();
+startSheet();
+if(lsGet(TOUR_KEY)!=='1')openTour();
+refreshRemote(true);
+setInterval(function(){refreshRemote(true)},300000);
+})();
+</script>
